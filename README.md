@@ -1,0 +1,24 @@
+# Hilbert's (1912) Boltzmann Expansion Holds to Every Order Until the First Shock for Planar Hard-Sphere Gases: Only the Initial Relative Entropy Counts
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-30)  
+**Permanent record:** https://mathpreprints.org/LWZDZ.RSNFP  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25797174  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25797173
+
+## Abstract
+
+In 1912 Hilbert solved the Boltzmann equation formally by a power series in the mean free path ε. The series begins with a flow of Euler, and at the next order viscosity and heat conduction appear. To justify this step from the Boltzmann equation to the equations of fluids is a part of Hilbert's sixth problem. Is the series a property of the gas, or only of special solutions that are constructed near it? We prove for hard spheres and one space variable, up to the first shock of the flow, that it is a property of the gas, to every order: only one number counts, the entropy of the initial state relative to the series. Let Fₖ be the expansion up to the order εᵏ, written in a positive form, at a smooth flow without vacuum on [0,T] that is constant on each side of a bounded interval. Then for small ε the entropy of the gas relative to Fₖ is on [0,T] at most C(H₀+ε²ᵏ⁺²), where H₀ is its value at the time zero and C depends only on the expansion and on T. This holds for all initial states with finite H₀ that are bounded by some multiple, however large, of (1+|v|)^(−p), p > 6. They may contain dense drops, holes and beams of fast particles. The order is exact for infinitely many k, among them 0 and 1, for every flow that is not constant: no gas stays closer to Fₖ on the whole of [0,T] than c(H₀+ε²ᵏ⁺²). For the compressible equations of Navier–Stokes the same holds with ε⁴, if the gas is compared, at the time zero too, with the local Maxwellian of the viscous flow and its first correction, and this is exact too. And if the entropy of the initial state relative to the local equilibrium of a flow that is not constant is at most ε⁴, for example if the gas starts in this equilibrium, then its density, momentum and energy agree with Navier–Stokes up to Cε² in L¹ on bounded intervals, but at some time and on some interval they differ from Euler by at least c ε. The proof measures the entropy relative to M e^ψ, where M is a local Maxwellian and ψ its correction. The entropy production that belongs to ψ is zero exactly for vacuum and for the products of e^ψ with Maxwellians. If the gas is compared with these states and not with Maxwellians, all collision terms that are linear in the disturbance cancel, by an identity for the logarithmic mean.
+
+## Contents
+
+- `paper/hilbert_expansion_every_order_v1.pdf`: the paper (v1, 23 pages).
+- `paper/hilbert_expansion_every_order_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->

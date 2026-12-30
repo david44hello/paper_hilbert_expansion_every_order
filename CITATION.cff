@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the metadata below."
+title: "Hilbert's (1912) Boltzmann Expansion Holds to Every Order Until the First Shock for Planar Hard-Sphere Gases: Only the Initial Relative Entropy Counts"
+type: article
+authors:
+  - family-names: "Goel"
+    given-names: "Dave"
+    orcid: "https://orcid.org/0009-0008-7568-1943"
+version: "v1"
+date-released: 2026-12-30
+doi: "10.5281/zenodo.25797173"
+repository-code: "https://github.com/david44hello/paper_hilbert_expansion_every_order"

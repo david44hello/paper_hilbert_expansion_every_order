@@ -1,0 +1,746 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Hilbert's (1912) Boltzmann Expansion Holds to Every Order Until the First Shock for Planar Hard-Sphere Gases: Only the Initial Relative Entropy Counts},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm{d}}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Hilbert's expansion and relative entropy]{Hilbert's (1912) Boltzmann Expansion Holds to Every Order Until the First Shock for Planar Hard-Sphere Gases: Only the Initial Relative Entropy Counts}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35Q20; Secondary 82C40, 76P05, 35Q30}
+\keywords{Boltzmann equation, Hilbert expansion, hard spheres, compressible Euler equations, compressible Navier--Stokes equations, hydrodynamic limit, Chapman--Enskog correction, relative entropy, entropy production, large data}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25797174}{December 30, 2026, 15:30 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LWZDZ.RSNFP}{mathpreprints.org/LWZDZ.RSNFP}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+In 1912 Hilbert solved the Boltzmann equation formally by a power series in the mean free path $\varepsilon$. The series begins with a flow of Euler, and at the next order viscosity and heat conduction appear. To justify this step from the Boltzmann equation to the equations of fluids is a part of Hilbert's sixth problem. Is the series a property of the gas, or only of special solutions that are constructed near it? We prove for hard spheres and one space variable, up to the first shock of the flow, that it is a property of the gas, to every order: only one number counts, the entropy of the initial state relative to the series. Let $F_k$ be the expansion up to the order $\varepsilon^k$, written in a positive form, at a smooth flow without vacuum on $[0,T]$ that is constant on each side of a bounded interval. Then for small $\varepsilon$ the entropy of the gas relative to $F_k$ is on $[0,T]$ at most $C(H_0+\varepsilon^{2k+2})$, where $H_0$ is its value at the time zero and $C$ depends only on the expansion and on $T$. This holds for all initial states with finite $H_0$ that are bounded by some multiple, however large, of $(1+|v|)^{-p}$, $p>6$. They may contain dense drops, holes and beams of fast particles. The order is exact for infinitely many $k$, among them $0$ and $1$, for every flow that is not constant: no gas stays closer to $F_k$ on the whole of $[0,T]$ than $c(H_0+\varepsilon^{2k+2})$. For the compressible equations of Navier--Stokes the same holds with $\varepsilon^4$, if the gas is compared, at the time zero too, with the local Maxwellian of the viscous flow and its first correction, and this is exact too. And if the entropy of the initial state relative to the local equilibrium of a flow that is not constant is at most $\varepsilon^4$, for example if the gas starts in this equilibrium, then its density, momentum and energy agree with Navier--Stokes up to $C\varepsilon^2$ in $L^1$ on bounded intervals, but at some time and on some interval they differ from Euler by at least $c\,\varepsilon$. The proof measures the entropy relative to $M\,e^\psi$, where $M$ is a local Maxwellian and $\psi$ its correction. The entropy production that belongs to $\psi$ is zero exactly for vacuum and for the products of $e^\psi$ with Maxwellians. If the gas is compared with these states and not with Maxwellians, all collision terms that are linear in the disturbance cancel, by an identity for the logarithmic mean.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/LWZDZ.RSNFP}{mathpreprints.org/LWZDZ.RSNFP} and \href{https://github.com/david44hello/paper_hilbert_expansion_every_order/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-30, 15:30 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25797174}{doi:10.5281/zenodo.25797174} (latest \href{https://doi.org/10.5281/zenodo.25797173}{25797173}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hilbert_expansion_every_order/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_hilbert_expansion_every_order/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+We consider a gas of hard spheres whose state depends on one space variable,
+\begin{equation}\label{eq:Heps}
+\partial_tf+v_1\partial_xf=\frac1\varepsilon\,Q(f,f),\qquad x\in\R,\quad v\in\R^3,
+\end{equation}
+where the number $\varepsilon>0$ is proportional to the mean free path,
+\[
+Q(f,f)=\int_{\R^3}\int_{\Sph}|v-w|\,(f'f'_*-ff_*)\dd\sigma\dd w,\qquad v'=\frac{v+w}2+\frac{|v-w|}2\sigma,\quad w'=\frac{v+w}2-\frac{|v-w|}2\sigma ,
+\]
+$f_*=f(w)$, $f'=f(v')$, $f'_*=f(w')$, and $\dd\sigma$ is the uniform probability measure on $\Sph$. Hilbert \cite{Hil} looked for solutions of the form $f^{(0)}+\varepsilon f^{(1)}+\varepsilon^2f^{(2)}+\cdots$. Then $f^{(0)}$ is a local Maxwellian whose density, velocity and temperature solve the equations of Euler, and the stress and the heat flux of $f^{(1)}$ are the ones of a viscous fluid that conducts heat. If one collects these terms in the equations for the fluid, as Chapman and Enskog did, one gets the compressible equations of Navier and Stokes with a viscosity and a heat conductivity of the order $\varepsilon$. To justify the step from the Boltzmann equation to the equations of fluids is a part of Hilbert's sixth problem. Here we justify it to every order of Hilbert's own series, for hard spheres and planar flows before the first shock. This does not solve the sixth problem.
+
+It is known that there are solutions that follow the first terms of the series \cite{Caf,Lac92}. They are constructed near it, from smooth data. \emph{But is the series a property of the gas, or only of special solutions?} If a gas starts anywhere, with dense drops, holes, or beams of fast particles, how near to the series is it later? And is it really nearer to Navier--Stokes than to Euler? In \cite{L} we answered the question for the first term. The entropy
+\[
+H(f|g)=\int_\R\int_{\R^3}\Bigl(f\log\frac fg-f+g\Bigr)\dd v\dd x\in[0,\infty]
+\]
+of the gas relative to a smooth flow of Euler is on $[0,T]$ at most $C(H_0+\varepsilon^2)$ up to the first shock, where $H_0$ is its value at the beginning. This holds for all data as in Section~\ref{sec:Iflows}, $C$ depends only on the flow, and if the flow is not constant, then the largest value on $[0,T]$ is at least $c(H_0+\varepsilon^2)$. Here we answer it for all terms.
+
+\subsection{Every order}\label{sec:Iflows}
+Let $\rho_0$, $u_0$ and $\theta_0$ be the density, the velocity in the direction of $x$ and the temperature of a flow of Euler on $[0,T]$, $T>0$, that is smooth of every order, has positive density and temperature, and is constant for $x\le-L_0$ and for $x\ge L_0$. The adiabatic exponent is always $\frac53$. We write $U_0=(\tau_0,u_0,\theta_0)$ with the specific volume $\tau_0=1/\rho_0$, because in the mass coordinate $y$, with $\partial_xy=\rho$ and $\partial_ty=-\rho u$, the equation of the mass is linear in $\tau$. The \emph{data} $f_0\ge0$ are always as in \cite[Theorem 1.7]{L}: for each $\varepsilon\in(0,1]$ $\sup(1+|v|)^pf_0<\infty$ for some $p>6$, and the entropy relative to the flow is finite. By the same theorem there is then exactly one solution on $[0,T]$ that is bounded in this norm and absolutely continuous along almost every free path. \emph{No constant in this paper depends on this supremum, and it may tend to infinity in any way for $\varepsilon\to0$.} We only use that it is finite, for example to know that integrals converge.
+
+In Section~\ref{sec:Happrox} we construct functions $U_j(t,y)$ and $\psi_j(t,y,c)$, $j\ge1$, where $y$ is the mass coordinate and $c\in\R^3$ is the velocity of a particle relative to the mean velocity. The $U_j$ solve linear hyperbolic equations with any smooth data of compact support, and the $\psi_j$ grow at most like a power of $|c|$. Let $F_k$ be the local Maxwellian whose specific volume, velocity and temperature are the components of $U_0+\varepsilon U_1+\dots+\varepsilon^kU_k$, multiplied by $\exp(\varepsilon\psi_1+\dots+\varepsilon^k\psi_k)$, where the exponent is cut off at velocities of the order $\varepsilon^{-b}$. Here $b>0$ is a fixed number that is so small, depending on $k$, that the exponent stays bounded, and $y$ is the mass coordinate that belongs to the truncated series itself (Section~\ref{sec:Happrox}). This is Hilbert's expansion up to the order $k$, written in such a way that it is positive. Let $\varepsilon_1\in(0,1]$ be a number such that for $\varepsilon\le\varepsilon_1$ the fields $U_0+\varepsilon U_1+\dots+\varepsilon^kU_k$ have values in a fixed compact set of states with positive density and temperature. (For large $\varepsilon$ the specific volume or the temperature of the truncated series may be negative.) In particular $F_0$ is the local Maxwellian of the flow of Euler.
+\begin{theorem}\label{thm:Horder}
+For every flow as above, for every $k\ge0$ and every such expansion there is $C$ such that
+\begin{equation}\label{eq:Horder}
+H\bigl(f(t)\,|\,F_k(t)\bigr)\le C\,\bigl(H(f_0\,|\,F_k(0))+\varepsilon^{2k+2}\bigr)\qquad(0\le t\le T)
+\end{equation}
+for all $\varepsilon\in(0,\varepsilon_1]$ and all data $f_0$. Let $\mathcal L\psi=-\int|v-w|\,F_0(w)\,(\psi'+\psi'_*-\psi-\psi_*)\dd\sigma\dd w$ be the linear collision operator for $F_0$. If $\mathcal L\psi_{k+1}$ does not vanish identically, then there are $c,\varepsilon_0>0$ such that for $\varepsilon\le\varepsilon_0$ and for all data
+\[
+\sup_{0\le t\le T}H\bigl(f(t)\,|\,F_k(t)\bigr)\ge c\,\bigl(H(f_0\,|\,F_k(0))+\varepsilon^{2k+2}\bigr).
+\]
+If the flow is not constant, then $\mathcal L\psi_{k+1}$ does not vanish identically for $k=0$, for $k=1$ and for infinitely many other $k$.
+\end{theorem}
+\emph{The constants depend only on the expansion with its cut-off and on $T$, and not on the gas.} For $k=0$ this is \cite[Theorem 1.7]{L}. The condition for the lower bound says that the next term of the series contains a new deviation from local equilibrium. The function $\psi_{k+1}$ is determined by $U_0,\dots,U_k$, so this is a condition on $F_k$. The last sentence of the theorem is proved in Lemmas~\ref{lem:Hsharp} and~\ref{lem:Hnever}. There is one infinite set of numbers $k$ that is right for all these flows. So the series does not stop, and there is no order after which it brings only new fields and no new deviation from local equilibrium.
+
+The theorem has two sides. Let $H_0=H(f_0\,|\,F_k(0))$. If $H_0$ is at most of the order $\varepsilon^{2k+2}$, then the gas follows the series up to this order, and if the lower bound holds for $k$, no solution does better. If $H_0$ is larger, then the disturbance does not grow by more than a constant factor, \emph{and at every later time the series describes the gas as well as at the beginning, up to this factor.} (The lower bound is for the supremum over $[0,T]$, which contains the time zero. At one later time the gas may be much nearer to the series, since collisions remove what is far from local equilibrium.) Apart from the finite supremum above there is no other condition on the disturbance, neither for its size at a point nor for its smoothness.
+
+\subsection{Navier--Stokes}
+Let $\mathsf N=\mathsf N^\varepsilon$ be the solution of the compressible Navier--Stokes equations \eqref{eq:NS} that has the same data as the flow of Euler, with $\varepsilon$ times the viscosity and the heat conductivity that belong to hard spheres. For small $\varepsilon$ it exists on $[0,T]$ and has as many bounded derivatives as we need, see Lemma~\ref{lem:NSfluid}. Let $M^{\mathrm{NS}}$ be the local Maxwellian with these fields, and $F^{\mathrm{NS}}$ the same function with the first correction of Chapman and Enskog, that is, $M^{\mathrm{NS}}\exp(\varepsilon\psi_1)$ with $\psi_1$ formed with the derivatives of $\mathsf N$ and cut off as above. For a gas let $\mathsf U_f=(\rho,\rho U,\frac12\int|v|^2f\dd v)$ be the densities of mass, momentum and energy, with $\rho=\int f\dd v$ and $\rho U=\int vf\dd v$, and $\mathsf U_{\mathrm{NS}}$, $\mathsf U_{\mathrm E}$ the ones of $M^{\mathrm{NS}}$ and of the flow of Euler. For vectors let $\lfloor X\rfloor=\min\{|X|,|X|^2\}$.
+\begin{theorem}\label{thm:HNS}
+There are $C,c,\varepsilon_0>0$, depending only on the flow, on $T$ and on the cut-off in $F^{\mathrm{NS}}$, such that for $\varepsilon\le\varepsilon_0$, for all data $f_0$ and with $H_0=H(f_0|M^{\mathrm{NS}}(0))$
+\begin{equation}\label{eq:HNS}
+\begin{aligned}
+H\bigl(f(t)\,|\,F^{\mathrm{NS}}(t)\bigr)&\le C\,\bigl(H_0+\varepsilon^4+\varepsilon^2e^{-ct/\varepsilon}\bigr)&&(0\le t\le T),\\
+\int_\R\lfloor\mathsf U_f-\mathsf U_{\mathrm{NS}}\rfloor\dd x&\le C\,(H_0+\varepsilon^4)&&(0\le t\le T).
+\end{aligned}
+\end{equation}
+Let the flow of Euler not be constant. Then $\sup_{0\le t\le T}H(f(t)|F^{\mathrm{NS}}(t))\ge c\,\varepsilon^4$ for all data. And if $H_0\le c\,\varepsilon^2$, then $\sup_{0\le t\le T}\int_\R\lfloor\mathsf U_f-\mathsf U_{\mathrm E}\rfloor\dd x\ge c\,\varepsilon^2$.
+\end{theorem}
+\emph{So if a gas starts so near to local equilibrium that $H_0\le\varepsilon^4$, then on the whole of $[0,T]$ its density, momentum and energy are the ones of Navier--Stokes up to $C\varepsilon^2$ in $L^1$ on each bounded interval, where $C$ depends also on the length of the interval. And if the flow of Euler is not constant, then there is a bounded interval on which at some time in $[0,T]$ their distance from the ones of Euler in $L^1$ is at least $c\,\varepsilon$.} In the second line of \eqref{eq:HNS} there is no initial layer. In the first line there is one, if $\psi_1$ is not zero at the time zero. A gas in local equilibrium has no viscous stress and no heat flux, and it has to build them up. After a time of the order $\varepsilon\log\frac1\varepsilon$ the last term in this line is smaller than $\varepsilon^4$. A gas that starts near $F^{\mathrm{NS}}(0)$ has no such layer: for $\varepsilon\le\varepsilon_0$ and all data
+\begin{equation}\label{eq:HNSk}
+H\bigl(f(t)\,|\,F^{\mathrm{NS}}(t)\bigr)\le C\,\bigl(H(f_0\,|\,F^{\mathrm{NS}}(0))+\varepsilon^4\bigr)\qquad(0\le t\le T).
+\end{equation}
+
+Both theorems follow from one statement on approximate solutions, Proposition~\ref{prop:Hgeneral}: \emph{the distance of a gas from an approximate solution, measured by the square root of the entropy, is at most a constant times the sum of its distance at the beginning and the time integral of the error.}
+
+\subsection{Idea of the proof}\label{sec:Hidea}
+\emph{What was missing.} Let $\varphi$ be the first correction and $M$ the local Maxwellian. In \cite{L} we compared the gas at each point with a Maxwellian, subtracted the correction, and showed by calculation that the terms of the first order cancel. Errors of the size of $\varphi^2$ remained. This gives the exact order for Euler, and nothing better.
+
+\emph{The right states to compare with.} We write the change of the entropy relative to $Me^\psi$ by the collisions as a decrease at the rate
+\[
+\mathfrak D_\psi=\frac14\int|v-w|\,\Lambda\,\Bigl(\log\frac{f'f'_*}{ff_*}-\Delta\psi\Bigr)^2,\qquad\Delta\psi=\psi'+\psi'_*-\psi-\psi_*,
+\]
+and other terms, which may have any sign and are the subject of the next paragraph. Here $\Lambda$ is the logarithmic mean of $ff_*$ and $f'f'_*$. \emph{This number is zero exactly if $fe^{-\psi}$ is a Maxwellian or $f=0$.} So we compare $f$ at each point with $F_b=M_be^\psi$, where $M_b$ is a Maxwellian with parameters that depend on $f$ and $\psi$ is \emph{the same} function as in the reference. Then $\mathfrak D_\psi$ controls $f-F_b$ without any error from the flow (Lemma~\ref{lem:Hlocal}).
+
+\emph{The linear terms.} In the balance of the entropy the reference occurs with its own collision term $Q(F,F)$, which is not zero. The terms linear in $f-F_b$ are $-\frac12(e^\delta-1)$ times the linear part of $ff_*$ from the entropy production, with $\delta=\Delta\psi$, and the same with the opposite sign from $Q(F_b,F_b)$. The reason is the identity $\delta^2\,(\partial_1\mathsf L)(a,ae^\delta)=e^\delta-1-\delta$ for the logarithmic mean $\mathsf L$ (Lemma~\ref{lem:Hcancel}). \emph{So nothing has to be cancelled by hand, at any order.} The only linear terms that remain contain the error of the reference in the equation, and they give the second term in \eqref{eq:Horder}.
+
+\emph{Gas far from the flow.} Dense drops and beams have few collisions in the integral over the time: particles with different $v_1$ fly apart, and for the other pairs one uses the entropy production. In \cite{L} this was measured by the whole entropy production, which is of the order one even for the best solutions. Now only $\mathfrak D_\psi$ may occur, and this is enough (Lemma~\ref{lem:Hdense}).
+
+\emph{The reference.} As in \cite{L} the density and the temperature of the reference are taken at the mass coordinate of the gas, and the velocity at the point $x$ itself. Then the heat flux has the factor $\rho$, which the entropy production needs, and the pressure does not have it. The price is that the reference depends on the gas and solves the equation only up to terms with the factor $\varepsilon$ times the disturbance. But these terms stand beside $f-\hat F$, and so they are quadratic.
+
+\subsection{Earlier work}\label{sec:Hearlier}
+\emph{Solutions near the expansion.} Caflisch \cite{Caf} constructed solutions near the first terms of Hilbert's expansion at a smooth flow of Euler, and Lachowicz \cite{Lac} added the initial layer. Caflisch \cite{Caf87} also proposed a modified expansion that begins with the equations of Navier and Stokes. With it Lachowicz \cite{Lac92} constructed solutions near flows of Navier--Stokes that are smooth and positive uniformly in $\varepsilon$, in up to three periodic space variables: if the data are smooth in $x$ and consist of the local Maxwellian of the flow and a function without mass, momentum and energy that is small in a weighted norm, then the solution is $M^{\mathrm{NS}}$ plus the terms of the order $\varepsilon$ and an initial layer of the orders $1$ and $\varepsilon$, up to $C\varepsilon^2$ in such a norm. (Parts of the proof are in \cite{Lac} and in another paper that is cited there.) \emph{So for smooth data near local equilibrium the expansion at a flow of Navier--Stokes is known to be right up to the order $\varepsilon^2$.} Kawashima, Matsumura and Nishida \cite{KMN} compared the solutions for $t\to\infty$ near one constant equilibrium, for a fixed $\varepsilon$. Liu, Yang and Zhao \cite{LYZ} proved the approximation by Navier--Stokes for all times if the initial values differ at the order $\varepsilon^2$, and Duan and Liu \cite{DuL} and Jiang and Wu \cite{JW} treated bounded domains near a constant state. In one space variable Chang, Wang and Wu \cite{CWW} compare small solutions with Navier--Stokes for large times in $L^1$, for a fixed mean free path and for kernels that grow more slowly than the one of hard spheres. In all these papers the solution is constructed near the reference, and the data are controlled in a norm that contains the supremum or derivatives, in the ones with $\varepsilon\to0$ uniformly in $\varepsilon$.
+
+\emph{Shocks.} After the first shock nothing in this paper applies. Chen and Kim \cite{CK} derived the global solutions of the equations of Euler with a small variation, shocks included, from the Boltzmann equation in one space variable, for data that are near one Maxwellian in weighted norms and even in $v_2$ and in $v_3$. The rate is $\varepsilon^{1/4}$ in $L^1$ on bounded time intervals, after the initial layer has been subtracted.
+
+\emph{Relative entropy.} For the literature on the limit to the equations of Euler we refer to \cite{L}. For the limit to the incompressible equations of Euler Saint-Raymond \cite{SR} added correctors for acoustic waves and for the initial layer to the reference in the method of the relative entropy. Chen and Jiang \cite{CJ} study the approximation by Navier--Stokes for small Mach numbers with the entropy relative to a local Maxwellian, on a formal level. We know of no earlier theorem for the Boltzmann equation that estimates, for all data of such a class, the entropy relative to an approximation of higher order by its initial value and the square of the error of the approximation.
+
+\subsection{What we do not prove}
+The state depends on one space variable, the particles are hard spheres, and the flow is smooth. The constants depend on $k$, and we do not control them for $k\to\infty$, so nothing is said about the convergence of the series. We do not know whether the condition for the lower bound holds for every single $k\ge2$ and every flow that is not constant.
+
+\subsection*{Notation}
+By $C\ge1$ and $c\in(0,1)$ we denote constants that may change from line to line. They depend only on the flow, the expansion and $T$, if nothing else is said. We write $\ang v=(1+|v|^2)^{1/2}$ and $\norm g_p=\sup\ang v^p|g|$. Numbers like Lemma 7.6 after \cite{L} belong to that paper.
+
+\section{Approximate solutions}\label{sec:Happrox}
+We use the units of the mean free path: $f$ solves $\partial_tf+v_1\partial_xf=Q(f,f)$ on $[0,T/\varepsilon]$, and entropies are divided by $\varepsilon$. Let $\vartheta_0$ be a smooth function on $[0,\infty)$ with $\vartheta_0=1$ on $[0,1]$ and $\vartheta_0=0$ on $[2,\infty)$. Let $q\ge4$ and $K_0\ge1$ be fixed numbers. In Section~\ref{sec:Hnear} we choose a large number $A$ that depends only on $q$. Then we fix a small number $b>0$ that depends only on $q$, $A$ and $K_0$, and let $R=\varepsilon^{-b}$ and $R_*=\delta_2R$ with a small constant $\delta_2$. \emph{The numbers $b$ and $\delta_2$ and the function $\vartheta_0$ are chosen once, and all constants below may depend on them.} (The bounds are not uniform for $b\to0$.) So $\varepsilon^{1/8}R^n\le1$ for the finitely many positive powers $n$ that occur below as factors, since they depend only on $q$ and $A$. (Tails are bounded by $C_NR^{-N}$ for every $N$, and there $N$ is chosen after $b$.)
+
+\subsection{Definition}
+For functions $\bar\tau=1/\bar\rho>0$, $\bar u$ and $\bar\theta>0$ of $(t,y)$ and a function $\psi(t,y,c)$, $c\in\R^3$, let
+\[
+M=\frac{\bar\rho}{(2\pi\bar\theta)^{3/2}}\,e^{-|c|^2/(2\bar\theta)},\qquad F=M\,e^\psi .
+\]
+We call $F$ an \emph{approximate solution} with the error $r(t)$ if the following holds, with constants $C$, $c$ and $C_0$ that do not depend on $\varepsilon$.
+\begin{itemize}
+\item[(A1)] $\partial_t\bar\tau=\partial_y\bar u$. The three functions have values in a compact set of states and differ from the ones of the given flow of Euler at most by $C\varepsilon$. Their first derivatives are at most $C\varepsilon$ and the second ones at most $C\varepsilon^2$. For $y\ge C_0/\varepsilon$ and for $y\le-C_0/\varepsilon$ they are equal to the constants of the flow.
+\item[(A2)] $\psi=\vartheta_0(|c|/R_*)\,\psi^0$ with $|\psi^0|+|\nabla_c\psi^0|\le C\varepsilon\ang c^q$, $|\partial_y\psi^0|\le C\varepsilon^2\ang c^q$ and $|\partial_t\psi^0|\le C\varepsilon\,(\varepsilon+e^{-ct})\ang c^q$, and $\psi^0=0$ for $|y|\ge C_0/\varepsilon$.
+\item[(A3)] $\int F\dd c=\bar\rho$ and $\int c_iF\dd c=0$ for $i=1,2,3$.
+\item[(A4)] The function $\mathsf R_0=\partial_tF+\bar\rho\,c_1\,\partial_yF-(\partial_t\bar u+\bar\rho\,c_1\,\partial_y\bar u)\,\partial_{c_1}F-Q(F,F)$ satisfies
+\[
+|\mathsf R_0|\le C\,\bigl(r(t)+\varepsilon\,\mathbf 1_{\{|c|\ge R_*/2\}}\bigr)\ang c^q\,F ,
+\]
+where $\varepsilon^{K_0}\le r(t)\le C\int_0^{T/\varepsilon}r\dd s$.
+\end{itemize}
+Since $\bar\tau$ and $\bar u$ satisfy the equation of the mass, there is a function $y^{\mathrm A}(t,x)$ with $y^{\mathrm A}(0,0)=0$, $\partial_xy^{\mathrm A}=\rho^{\mathrm A}$ and $\partial_ty^{\mathrm A}=-\rho^{\mathrm A}u^{\mathrm A}$, where $\rho^{\mathrm A}(t,x)=\bar\rho(t,y^{\mathrm A}(t,x))$ and $u^{\mathrm A}$ and $\theta^{\mathrm A}$ are defined in the same way. Then
+\[
+F^{\mathrm A}(t,x,v)=F\bigl(t,\,y^{\mathrm A}(t,x),\,v-u^{\mathrm A}(t,x)\,e_1\bigr)
+\]
+satisfies $\partial_tF^{\mathrm A}+v_1\partial_xF^{\mathrm A}=Q(F^{\mathrm A},F^{\mathrm A})+\mathsf R_0$, and by (A3) its density and its mean velocity are $\rho^{\mathrm A}$ and $u^{\mathrm A}e_1$. We enlarge $C_0$ such that $\rho^{\mathrm A}$, $u^{\mathrm A}$, $\theta^{\mathrm A}$ and $F^{\mathrm A}$ do not depend on $x$ for $x\ge C_0/\varepsilon$ and for $x\le-C_0/\varepsilon$ too.
+\begin{proposition}\label{prop:Hgeneral}
+Let $F$ be an approximate solution with the error $r$, and $\mathsf r=\int_0^{T/\varepsilon}r\dd t\le1$. Then in the original units
+\[
+H\bigl(f(t)\,|\,F^{\mathrm A}(t)\bigr)\le C\,\bigl(H(f_0\,|\,F^{\mathrm A}(0))+\mathsf r^2\bigr)\qquad(0\le t\le T)
+\]
+for all $\varepsilon\in(0,1]$ and all data $f_0$. The constant depends only on the flow, on $T$ and on the constants in \textup{(A1)} to \textup{(A4)}, with $q$ and $K_0$.
+\end{proposition}
+\emph{The distance of a gas from an approximate solution is at most its distance at the beginning and the time integral of the error, up to a factor that does not depend on $\varepsilon$ and on the gas.} We prove this in Sections~\ref{sec:Hnear} to~\ref{sec:Hproof}.
+
+\subsection{Expansions of every order}\label{sec:Hexp}
+\begin{lemma}\label{lem:Hexp}
+For every $n\ge1$ and for all smooth data $U_1(0),\dots,U_n(0)$ with compact support there are functions $U_j(t,y)$, $1\le j\le n$, and $\psi_j(t,y,c)$, $1\le j\le n$, such that in the original units the fields $U_0+\sum_{j\le n}\varepsilon^jU_j$ and $\psi^0=\sum_{j\le n}\varepsilon^j\psi_j+\alpha+\beta c_1$ with suitable numbers $\alpha(t,y)$ and $\beta(t,y)$ of the order $\varepsilon^{n+1}$ define an approximate solution with $K_0=n+1$ and $r=C\varepsilon^{n+1}$, for small $\varepsilon$. So $\mathsf r=C\varepsilon^n$. Here $U=(\tau,u,\theta)$.
+\end{lemma}
+\begin{proof}
+In the original units we look for formal power series $U=\sum\varepsilon^jU_j$ and $\psi=\sum_{j\ge1}\varepsilon^j\psi_j$ such that $F=M[U]e^\psi$ satisfies
+\begin{equation}\label{eq:Hformal}
+\varepsilon\,\bigl(\partial_t+\rho\,c_1\partial_y-(\partial_tu+\rho\,c_1\partial_yu)\,\partial_{c_1}\bigr)\log F=\int|v-w|\,F(w)\,\bigl(e^{\Delta\psi}-1\bigr)\dd\sigma\dd w
+\end{equation}
+and has exactly the fields $U$, that is, $\int F\,(1,c,|c|^2)\dd c=(\rho,0,3\rho\theta)$. (In integrals over $w$ and $\sigma$ the vectors $v$ and $w$ are the velocities of the two particles, $c=v-ue_1$, and $F(w)$, $M(w)$ and $\psi(w)$ are the values that belong to $w-ue_1$.) The right side is $Q(F,F)/F$, because $M[U]M[U]_*$ does not change in a collision. Its linear part in $\psi$ is $-\mathcal L_{M[U]}\psi$. If we integrate the equation against $1$, $c_1$ and $|c|^2$ with the weight $F$, we get
+\begin{equation}\label{eq:Hcons}
+\partial_t\tau=\partial_yu,\qquad\partial_tu=-\partial_y(\rho\theta+\sigma),\qquad\tfrac32\,\partial_t\theta=-(\rho\theta+\sigma)\,\partial_yu-\partial_y\mathsf q,
+\end{equation}
+with $\sigma=\int(c_1^2-\frac13|c|^2)F\dd c$ and $\mathsf q=\frac12\int c_1|c|^2F\dd c$. We solve the equations in the order $\psi_1$, $U_1$, $\psi_2$, $U_2$, and so on.
+
+\emph{The functions $\psi_j$.} At the order $\varepsilon^j$ \eqref{eq:Hformal} is $\mathcal L_{M[U_0]}\psi_j=\mathsf S_j$, where $\mathsf S_j$ depends only on $U_0,\dots,U_{j-1}$, on $\psi_1,\dots,\psi_{j-1}$ and on their derivatives. It is orthogonal to $1$, $c$ and $|c|^2$ with the weight $M[U_0]$, because \eqref{eq:Hcons} holds up to the order $\varepsilon^{j-1}$. (We multiply \eqref{eq:Hformal} by $F$ and compare the terms of the order $\varepsilon^j$. The two sides of \eqref{eq:Hformal} are equal at all lower orders, and so only the factor $M[U_0]$ of $F$ occurs.) So there is a solution, and the condition on the fields determines the part of $\psi_j$ in the null space of $\mathcal L_{M[U_0]}$. By \cite[Lemma 6.3]{L} $\psi_j$ and all its derivatives in $c$ are at most $C\ang c^{q_j}$ with some power $q_j$. With $c=\theta_0^{1/2}\tilde c$ the operator is $\rho_0\theta_0^{1/2}$ times the one for the Maxwellian with the density and the temperature one. So for fixed $\tilde c$ a derivative in $t$ or $y$ falls only on $\mathsf S_j$ and on the conditions for the part in the null space, and by induction on the order of the derivative it has such a bound too. All functions depend only on $(t,y)$, $c_1$ and $|c|$, by the symmetry of the equations.
+
+\emph{The fields $U_j$.} At the order $\varepsilon^j$ \eqref{eq:Hcons} is a linear system for $U_j$ with the principal part of the equations of Euler, linearized at $U_0$. This part has the three different real characteristic speeds $0$ and $\pm(\frac53\rho_0^2\theta_0)^{1/2}$. The right side contains $U_0,\dots,U_{j-1}$ and the terms of the order $j$ of $\sigma$ and $\mathsf q$. These depend on $\psi_1,\dots,\psi_j$ and $U_0,\dots,U_{j-1}$ only, because $\sigma$ and $\mathsf q$ are zero for $\psi=0$. So there is exactly one smooth solution on $[0,T]$, and since the speeds are finite, it is zero for large $|y|$. There $\psi_j$ is zero too.
+
+\emph{The truncated series.} The first equation in \eqref{eq:Hcons} is linear. \emph{So it holds exactly for the truncated series $\bar\tau$ and $\bar u$.} The other parts of (A1), and (A2) for $\alpha=\beta=0$ with a large $q$, are clear. (We choose $q$ so large that also the bounds below, which contain a factor $|v-w|$ or $c_1$ more, hold with $\ang c^q$. This is done before the choice of $A$ and $b$.) With the cut-off the integrals in (A3) are correct up to $C\varepsilon^{n+1}$, together with their derivatives in $t$ and $y$ in the original units. By the implicit function theorem there are $\alpha$ and $\beta$ of this order, with such derivatives, for which the ones with $1$ and $c_1$ are exact. The ones with $c_2$ and $c_3$ are zero by symmetry.
+
+\emph{The error.} We divide $\mathsf R_0$ by $F$. In the units of the mean free path this is the difference of the two sides of \eqref{eq:Hformal}. All velocities in this step are the ones relative to $\bar ue_1$. \emph{Let $|c|\le\frac12R_*$.} If the partner has a velocity of at most $\frac12R_*$ too, then by the conservation of energy all four velocities of the collision are less than $R_*$. There the cut-off is one, $|\Delta\psi|\le C\varepsilon R^q\le1$, and we use Taylor's formula in $\varepsilon$ on both sides. On the left side the remainder is at most $C\varepsilon^{n+1}\ang c^q$, and on the right side, before the integration over $w$, at most $C\varepsilon^{n+1}\ang c^q\ang w^q\tilde M(w)$ with a larger $q$ and a Maxwellian $\tilde M$ that is a little hotter than $M$. The terms up to the order $\varepsilon^n$ cancel if we integrate them over all $w$, and the parts of these integrals over the $w$ with a velocity of more than $\frac12R_*$ are smaller than every power of $\varepsilon$, because of the factor $M(w)$. The same is true for this part of the right side of \eqref{eq:Hformal}. The functions $\alpha$ and $\beta c_1$ are collision invariants where the cut-off is one, and so they contribute at most $C\varepsilon^{n+2}\ang c^q$. \emph{For $|c|\ge\frac12R_*$} everything is at most $C\varepsilon\ang c^q$. This is (A4).
+\end{proof}
+
+\subsection{The initial layer}
+A gas that is in local equilibrium at the time zero has no viscous stress and no heat flux. So $\psi$ must begin at zero.
+\begin{lemma}\label{lem:Hlayer}
+Let $U_1(0)=U_2(0)=0$, let $\psi_1$, $\psi_2$ be as in Lemma~\ref{lem:Hexp}, and in the units of the mean free path
+\[
+\psi^0=\varepsilon\,\psi_1+\varepsilon^2\,\psi_2-\varepsilon\,\zeta+\alpha+\beta c_1,\qquad\zeta(t,y,\cdot)=e^{-t\mathcal L}\,\psi_1(0,y,\cdot),\quad\mathcal L=\mathcal L_{M[U_0(0,y)]},
+\]
+with suitable $\alpha(t,y)$ and $\beta(t,y)$ of the order $\varepsilon^2(\varepsilon+e^{-ct})$. With the fields $U_0+\varepsilon U_1+\varepsilon^2U_2$ this defines an approximate solution with $K_0=3$ and $r=C(\varepsilon^3+\varepsilon^2e^{-ct})$, for small $\varepsilon$. So $\mathsf r\le C\varepsilon^2$. At the time zero $|\psi^0|\le C\varepsilon^2\ang c^q$.
+\end{lemma}
+\begin{proof}
+\emph{Decay.} We show that in the original coordinate $y$ the function $\zeta$ and its first derivatives in $t$, $y$ and $c$ are at most $Ce^{-ct}\ang c^q$ with some power $q$. (In the units of the mean free path a derivative in $y$ has one more factor $\varepsilon$.) Let $M$ be the Maxwellian with the density and the temperature one, $\mathcal L=\nu-\mathcal K$, and let $h$ be orthogonal to the null space of $\mathcal L$ with $\norm h_{-m}=\sup\ang v^{-m}|h|\le1$, $m>2$. Then $h_t=e^{-t\mathcal L}h$ decreases exponentially in $L^2(M\dd v)$, since $\mathcal L$ has a spectral gap. The mean of $\ang{v'}^m+\ang{w'}^m$ over the sphere is at most $\frac{2}{m/2+1}(\ang v^2+\ang w^2)^{m/2}$, and so there is $\eta>0$ with $|\mathcal Kh|\le(1-2\eta)\,\nu\,\ang v^m\,\norm h_{-m}$ for $|v|\ge L$, if $L$ is large. For $|v|\le L$ the kernel of $\mathcal K$ is at most $C_L|v-w|^{-1}$ on bounded sets, and the part with $|w|\ge L'$ is small for large $L'$. So there $|\mathcal Kh_t|\le C\norm{h_t}_{L^2(M)}+\delta\,\norm{h_t}_{-m}$ with a small $\delta$. We insert both bounds in
+\[
+h_t=e^{-\nu t}h+\int_0^te^{-\nu(t-s)}\,\mathcal Kh_s\dd s .
+\]
+Let $0<\lambda\le\eta\inf\nu$ be smaller than the rate of the decrease in $L^2(M\dd v)$, and let $\Theta(t)$ be the supremum of $e^{\lambda s}\norm{h_s}_{-m}$ over $s\le t$. This is finite. For, let $\mathcal K_+$ be the operator with the absolute values of the three terms of $\mathcal K$. The bounds above hold for it too, and so $\mathcal K_+\ang v^m\le(\nu+C)\,\ang v^m$. If we solve the last equation by iteration, we get $|h_t|\le e^{Ct}\ang v^m$, because $e^{-\nu t}+\int_0^te^{-\nu(t-s)}(\nu+C)\,e^{Cs}\dd s=e^{Ct}$. Since $\int_0^te^{-\nu(t-s)}\,\nu\,e^{-\lambda s}\dd s\le\frac\nu{\nu-\lambda}\,e^{-\lambda t}$ and $(1-2\eta)\,\nu\le(1-\eta)(\nu-\lambda)$, we get $\Theta\le C+(1-\eta)\,\Theta$ for small $\delta$. So $\norm{h_t}_{-m}\le Ce^{-\lambda t}$.
+
+\emph{Derivatives.} First, $\partial_t\zeta=-\mathcal L\zeta$. Second, $\partial_y\zeta$ satisfies the equation $\partial_tg=-\mathcal Lg+\mathsf s$ with $\mathsf s=-(\partial_y\mathcal L)\,\zeta$, and its part in the null space of $\mathcal L$ is at most $Ce^{-ct}\ang c^2$, because $\zeta$ is orthogonal to the null space for every $y$: with $M=M[U_0(0,y)]$ and $p=1$, $c_i$ or $|c|^2$ we have $\int Mp\,\partial_y\zeta\dd c=-\int(\partial_yM)\,p\,\zeta\dd c$. Third, we write $\mathcal L\zeta$, the term with $\nu$ too, as an integral over $\sigma$ and $v-w$ in place of $w$. Then a derivative in $c$ falls on $\zeta$ or on the Maxwellian, and so $\nabla_c\zeta$ satisfies an equation of the same kind. Its part in the null space is known by integration by parts. In both cases $|\mathsf s|\le Ce^{-ct}\ang c^q$ with a larger $q$. For the part of $g$ that is orthogonal to the null space we use the bound for $e^{-t\mathcal L}$ in Duhamel's formula. It is at most $C(1+t)\,e^{-ct}\ang c^q$, and we make $c$ smaller.
+
+\emph{The error.} We compare with the approximate solution of Lemma~\ref{lem:Hexp} for $n=2$, which has the error $C\varepsilon^3$. In $\mathsf R_0/F$ the terms linear in $\zeta$ are $-\varepsilon\,\partial_t\zeta-\varepsilon\,\mathcal L_{M[\bar U(t,y)]}\zeta$ and terms with derivatives of the fields or of $\zeta$ in $y$. The latter are at most $C\varepsilon^2e^{-ct}\ang c^{q}$ with a larger $q$. The first two are $\varepsilon(\mathcal L_{M[U_0(0,y)]}-\mathcal L_{M[\bar U(t,y)]})\zeta$, and this is at most $C\varepsilon\cdot\varepsilon(1+t)\,e^{-ct}\ang c^{q}$. The terms that contain $\varepsilon\zeta$ and another factor $\psi$ are at most $C\varepsilon^2e^{-ct}\ang c^q$. The numbers $\alpha$ and $\beta$ are chosen as in Lemma~\ref{lem:Hexp}. \emph{Their order.} The function $\zeta$ is orthogonal to $1$, $c$ and $|c|^2$ with the weight $M[U_0(0,y)]$, and the parameters of $M[\bar U(t,y)]$ differ from the ones of this Maxwellian at most by $C\varepsilon(1+t)$. So with the weight $M[\bar U(t,y)]$ the integrals of $\varepsilon\zeta$ against these functions are at most $C\varepsilon^2(1+t)\,e^{-ct}$. The ones of the products of $\varepsilon\zeta$ with $\varepsilon\psi_1$ and with itself are at most $C\varepsilon^2e^{-ct}$. The integrals that are zero are zero for all $t$ and $y$, and $\partial_t\zeta$ and $\partial_y\zeta$ have the same bounds as $\zeta$. So the derivatives of all these integrals have such bounds too. So $\alpha$ and $\beta$ are of the order that we claimed, together with their first derivatives. At the time zero $\varepsilon\psi_1-\varepsilon\zeta=0$.
+\end{proof}
+
+\section{The gas near an approximate solution}\label{sec:Hnear}
+\subsection{Notation}\label{sec:Hnot}
+Let $F$ be an approximate solution and $f$ a solution, both in the units of the mean free path. Let $y(t,x)$ be the mass coordinate of the \emph{gas}, $\partial_xy=\rho$, $\partial_ty=-\rho u$, $y(0,0)=0$. As in \cite[Section 8]{L} we use a mixed reference,
+\begin{equation}\label{eq:Hhat}
+\begin{gathered}
+\hat F(t,x,v)=F\bigl(t,\,y(t,x),\,c\bigr),\qquad c=v-u^{\mathrm A}(t,x)\,e_1,\\
+\mathcal E(t)=\iint\bar\theta\,\mathsf h[f|\hat F]\dd v\dd x,\qquad\mathsf e(t,x)=\int\mathsf h[f|\hat F]\dd v ,
+\end{gathered}
+\end{equation}
+where $\mathsf h[a|b]=a\log\frac ab-a+b$. \emph{The density, the temperature and $\psi$ are taken at the mass coordinate of the gas, the velocity $u^{\mathrm A}$ at the point $x$ itself.} Functions with a bar and $\psi$ are now always taken at $(t,y(t,x))$, and $\psi$ is also the function $\psi(t,y(t,x),v-u^{\mathrm A}(t,x)e_1)$ of $v$. Let $\hat M=\hat Fe^{-\psi}$, let $\mathsf Y=y-y^{\mathrm A}$ be the displacement and $\mathsf z=\min\{1,\varepsilon|\mathsf Y|\}$, and let $S$ be the set of all $(t,x)$ with
+\[
+|x|\le\frac{C_0}\varepsilon,\quad\text{or}\quad x>0\text{ and }y(t,x)\le\frac{C_0}\varepsilon,\quad\text{or}\quad x<0\text{ and }y(t,x)\ge-\frac{C_0}\varepsilon .
+\]
+Outside of $S$ all derivatives of the parameters of $\hat F$ are zero and $\psi=0$. For all $a\ge0$, $b>0$ and $s\ge0$ we have $s|a-b|\le\mathsf h[a|b]+b\,(e^s-1-s)$. Since $\hat F\le2\hat M$, this gives as in \cite[(8.6)]{L} at each point
+\begin{equation}\label{eq:Hmom}
+\int\ang v^2\,|f-\hat F|\dd v\le C\,(\mathsf e+\mathsf e^{1/2}),\qquad\int\ang v^2f\dd v\le C\,(1+\mathsf e),\qquad\int_{\{|v|\ge K\}}\ang v^2f\dd v\le C\,\mathsf e+C\,e^{-cK^2} .
+\end{equation}
+
+\emph{The modified dissipation.} Integrals without a measure are over $v$, $w$ and $\sigma$. For a collision let $\Delta\psi=\psi(v')+\psi(w')-\psi(v)-\psi(w)$. With $\ang v_R=\min\{\ang v,\ang R\}$
+\begin{equation}\label{eq:Hdelta}
+|\Delta\psi|\le C\,\varepsilon\,\bigl(\ang v_R^q+\ang w_R^q\bigr)\le C\,\varepsilon R^q\le\tfrac12 .
+\end{equation}
+For $a,b>0$ let $\mathsf L(a,b)=(b-a)/\log\frac ba$ be the logarithmic mean, $\mathsf L(a,a)=a$, and $\mathsf L(a,b)=0$ if $ab=0$. Let
+\begin{equation}\label{eq:HDpsi}
+\mathfrak D_\psi=\frac14\int|v-w|\,\Lambda\,\Bigl(\log\frac{f'f'_*}{ff_*}-\Delta\psi\Bigr)^2,\qquad\Lambda=\mathsf L(ff_*,f'f'_*),
+\end{equation}
+with the value zero of the integrand where both products are zero, and infinity where only one of them is. So $\mathfrak D_0=\mathfrak D$. Since $\Lambda\le\frac12(ff_*+f'f'_*)$ and $\int|v-w|ff_*\le C(\rho^2r_b+\mathfrak D)$ by \cite[Lemma 7.1]{L}, where $r_b$ is the radius of the bulk and $\rho^2r_b=0$ for $\rho=0$, we have
+\begin{equation}\label{eq:HDcomp}
+\mathfrak D_\psi\le3\,\mathfrak D+C\,\varepsilon^2R^{2q}\,\rho^2\,r_b,\qquad\mathfrak D\le3\,\mathfrak D_\psi+C\,\varepsilon^2R^{2q}\,\rho^2\,r_b .
+\end{equation}
+\emph{The number $\mathfrak D_\psi$ is zero exactly for $f=0$ and for $f=M'e^\psi$ with Maxwellians $M'$.} So near $\hat F$ the natural family of states is not the one of the Maxwellians.
+
+\subsection{The local family}
+Let $\kappa_0$ be a small constant. As in \cite[Lemma 8.3]{L}, if $\mathsf e<\kappa_0$, then $\rho$ and $r_b$ are between two positive constants and the center $U_b$ of the bulk is bounded. Let $g$ be the normal function that belongs to $f(t,x,\cdot)$, let $A$ be a large number that depends on $q$, and let $\mathcal G$ be the set of all $(t,x)$ with $\mathsf e<\kappa_0$ and $\mathfrak D(g)\le R^{-A}$. We consider a point of $\mathcal G$. Let $\mathsf B_0=\{|v-U_b|\le Rr_b\}$. If $\delta_2$ is small, then $\psi=0$ for $|v-U_b|\ge\frac12Rr_b$. Let
+\[
+\mathsf t=\mathfrak D_\psi+\varepsilon^{K_1},\qquad K_1=2K_0+10 .
+\]
+Numbers that are smaller than every power of $1/R$, with constants that depend on the power, are at most $C\mathsf t$, and $\mathsf t\le CR^{-A}$ by \eqref{eq:HDcomp}.
+\begin{lemma}\label{lem:Htail}
+Let $c_2>0$ be a constant. There is a constant $A_1$ such that at the points of $\mathcal G$ for small $\varepsilon$
+\[
+\int_{\{|v-U_b|\ge c_2R\}}\ang v\,\bigl((1+|\log f|)\,f+\hat F\bigr)\dd v\le C\,\mathsf t,\qquad\int_{\{f\ge A_1\}}\ang v\,f\log f\dd v\le C\,\mathsf t .
+\]
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma 13.2]{L} for another function in place of $\varphi/\bar\theta$. Its proof uses of this function only that $\eta=\sup|\Delta\psi|$ is small, and this is \eqref{eq:Hdelta}.
+\end{proof}
+\begin{lemma}\label{lem:Hlocal}
+For small $\kappa_0$ and $\varepsilon$ there is at each point of $\mathcal G$ exactly one Maxwellian $M_b$ near $\hat M$ such that for
+\[
+F_b=M_b\,e^\psi,\qquad G=f-F_b
+\]
+the integral of $G\,(1,v,|v|^2)$ over $\mathsf B_0$ is zero. The distance $\varsigma$ between the parameters of $M_b$ and $\hat M$ is at most $C\mathsf e^{1/2}$. For each $l\ge4$, if $A$ is large depending on $l$, we have
+\begin{equation}\label{eq:Hlocal}
+\int_{\mathsf B_0}\ang v^l\,|G|\dd v\le C\,\mathsf t^{1/2},\qquad\int_{\mathsf B_0}\ang v\,\mathsf h[f|F_b]\dd v\le C\,R^7\,\mathsf t .
+\end{equation}
+\end{lemma}
+We use this lemma for $l=4$ and for $l=q+4$, and this fixes $A$. \emph{There is no error that comes from the flow:} the distance $\mathsf e$ from the reference does not occur, and the power $\varepsilon^{K_1}$ in $\mathsf t$ is as high as we like. In \cite[Lemma 13.3]{L}, where the local family were the Maxwellians, there were such errors, and they gave the rate $\varepsilon^2$ and no more.
+\begin{proof}
+\emph{The Maxwellian.} The derivative of the moments of $M'e^\psi\mathbf 1_{\mathsf B_0}$ with respect to the parameters of $M'$ is invertible near $\hat M$, uniformly for small $\varepsilon$. By \eqref{eq:Hmom} the moments of $f$ and of $\hat F=\hat Me^\psi$ on $\mathsf B_0$ differ at most by $C\mathsf e^{1/2}$. So $M_b$ exists and $\varsigma\le C\mathsf e^{1/2}$. By \cite[Lemma 7.6]{L} there is also a Maxwellian $M'$ with the same moments on $\mathsf B_0$ as $f$ and $\int_{\mathsf B_0}\ang v^4|f-M'|\dd v\le CR^{3-A/2}$. The parameters of $M'$ and $M_b$ differ at most by $C\varepsilon$, because the moments of $M_b(e^\psi-1)$ are at most $C\varepsilon$. Hence $\mathsf y_l=\int_{\mathsf B_0}\ang v^l|G|\dd v$ is at most $CR^{-2l}$, if $A$ is large depending on $l$.
+
+\emph{Duality.} Let $l\ge4$, and let $\chi$ be a function with $|\chi|\le C\ang v^l$ and $\chi=0$ outside of $\mathsf B_0$. Let $\mathcal L_b=\mathcal L_{M_b}$, let $\mathbf\Pi$ be the projection onto its null space, $\mathcal L_b\zeta=(1-\mathbf\Pi)\chi$ with $\mathbf\Pi\zeta=0$, and $\zeta_R=\zeta\,\mathbf 1_{\mathsf B_0}$. By \cite[Lemma 6.3]{L} $|\zeta|\le C\ang v^{l-1}$ and $\int\nu_bM_b\zeta^2\dd v\le C\norm\chi_*^2$ with $\norm\chi_*^2=\int\nu_b^{-1}M_b\chi^2\dd v$. Since $G$ is orthogonal to the null space on $\mathsf B_0$, we get with Lemma~\ref{lem:Htail} for the velocities outside of $\frac12\mathsf B_0$
+\[
+\int G\,\chi\dd v=\int G\,\mathcal L_b\zeta_R\dd v+O(R^l\,\mathsf t)=-2\int Q(M_b,G)\,\zeta_R\dd v+O(R^l\,\mathsf t).
+\]
+Moreover $2Q(M_b,G)=Q(f,f)-Q(F_b,F_b)-Q(G,G)-2Q(F_b-M_b,G)$. Let $\delta=\Delta\psi$,
+\[
+\mathsf X=ff_*,\quad\mathsf X'=f'f'_*,\quad\mathsf X_0=F_bF_{b*},\quad\mathsf X'_0=F'_bF'_{b*}=e^\delta\,\mathsf X_0,\quad\Lambda=\mathsf L(\mathsf X,\mathsf X'),\quad\Lambda_0=\mathsf L(\mathsf X_0,\mathsf X'_0).
+\]
+\emph{Here we use that $F_b$ contains the same $\psi$ as $\mathfrak D_\psi$:} $\mathsf X'_0-\mathsf X_0=\Lambda_0\delta$. So
+\begin{equation}\label{eq:Hsplit}
+-\int\bigl(Q(f,f)-Q(F_b,F_b)\bigr)\zeta_R\dd v=\frac14\int|v-w|\,(\mathsf X'-\mathsf X-\Lambda\delta)\,\Delta\zeta_R+\frac14\int|v-w|\,(\Lambda-\Lambda_0)\,\delta\,\Delta\zeta_R .
+\end{equation}
+Since $\mathsf X'-\mathsf X-\Lambda\delta=\Lambda\,(\log\frac{\mathsf X'}{\mathsf X}-\delta)$, the first integral is at most $\mathfrak D_\psi^{1/2}\,(\int|v-w|\,ff_*\,(\Delta\zeta_R)^2)^{1/2}$ by the Cauchy--Schwarz inequality.
+
+\emph{The logarithmic mean.} We claim that for $|\delta|\le\frac12$
+\begin{equation}\label{eq:Hlog}
+|\Lambda-\Lambda_0|\le C\,\bigl(|\mathsf X-\mathsf X_0|+|\mathsf X'-\mathsf X'_0|\bigr).
+\end{equation}
+If $|\mathsf X-\mathsf X_0|\le\frac14\mathsf X_0$ and $|\mathsf X'-\mathsf X'_0|\le\frac14\mathsf X'_0$, this is clear, because the derivatives of $\mathsf L$ are bounded where the quotient of the arguments is bounded from above and from below. If not, the right side is at least $c\,(\mathsf X_0+\mathsf X'_0)$, and so at least $c\max\{\mathsf X,\mathsf X',\mathsf X_0,\mathsf X'_0\}$, and the logarithmic mean is at most the maximum of its arguments. By the symmetry of the collisions the second integral in \eqref{eq:Hsplit} is therefore at most
+\begin{equation}\label{eq:Hmix}
+C\int|v-w|\,\bigl(F_{b*}|G|+F_b|G_*|+|G||G_*|\bigr)\,|\delta|\,|\Delta\zeta_R| .
+\end{equation}
+
+\emph{The first claim.} Let $\chi=\ang v^l\operatorname{sgn}(G)\,\mathbf 1_{\mathsf B_0}$. Then $|\Delta\zeta_R|\le C(\ang v_R^{l-1}+\ang w_R^{l-1})$, and $\int|v-w|ff_*(\Delta\zeta_R)^2\le C\int\ang v\ang v_R^{2l-2}f\dd v\le C+CR^{l-1}\mathsf y_l+CR^{2l}\mathsf t\le C$. By \eqref{eq:Hdelta} and Lemma~\ref{lem:Htail} the number \eqref{eq:Hmix} is at most $C\varepsilon R^{q+1}(\mathsf y_l+R^l\mathsf t)$. The integral of $Q(F_b-M_b,G)\zeta_R$ is at most $C\varepsilon(\mathsf y_l+R^l\mathsf t)$, because $|F_b-M_b|\le C\varepsilon\ang v^qM_b$, and the one of $Q(G,G)\zeta_R$ at most $C(\mathsf y_l+R^l\mathsf t)^2$. So
+\[
+\mathsf y_l\le C\,\mathfrak D_\psi^{1/2}+C\,(\varepsilon R^{q+1}+\mathsf y_l)\,\mathsf y_l+C\,R^l\,\mathsf t .
+\]
+The second term is absorbed, and $R^l\mathsf t\le\mathsf t^{1/2}$ for large $A$.
+
+\emph{The second claim.} Now $l=4$. Let $\mathsf V=\{v\in\mathsf B_0:f\ge2F_b\}$, and
+\[
+\mathsf j=\int_{\mathsf V}\ang v^4\,G\dd v,\qquad\mathsf y=\int_{\mathsf B_0\setminus\mathsf V}\ang v\,\frac{G^2}{F_b}\dd v .
+\]
+We use the duality for a function $\chi$ with $|\chi|\le C\ang v^4$. In $\mathsf B_0$ we have $f\le2F_b+2G\,\mathbf 1_{\mathsf V}$. So
+\[
+\int|v-w|\,ff_*\,(\Delta\zeta_R)^2\le C\,\norm\chi_*^2+C\,R^7\,(\mathsf j+\mathsf t).
+\]
+The integral of $Q(G,G)\zeta_R$ and the part of \eqref{eq:Hmix} with $|G||G_*|$ are at most $C\mathsf t$ by the first claim. In the rest of \eqref{eq:Hmix}, and in the integral of $Q(F_b-M_b,G)\zeta_R$, we split $G$. The parts in $\mathsf V$ and outside of $\mathsf B_0$ give at most $C\varepsilon R^{q+4}(\mathsf j+\mathsf t)$. For the part in $\mathsf B_0\setminus\mathsf V$ we write $F_{b*}|G|=F_bF_{b*}\cdot|G|/F_b$ and use the Cauchy--Schwarz inequality with the weight $|v-w|F_bF_{b*}$. It gives at most $C\varepsilon R^q\,\mathsf y^{1/2}\norm\chi_*$. Altogether
+\[
+\Bigl|\int G\,\chi\dd v\Bigr|\le C\,\mathfrak D_\psi^{1/2}\bigl(\norm\chi_*^2+R^7(\mathsf j+\mathsf t)\bigr)^{1/2}+C\,\varepsilon R^{q+4}\bigl(\mathsf j+\mathsf t+\mathsf y^{1/2}\norm\chi_*\bigr)+C\,R^4\,\mathsf t .
+\]
+First let $\chi=\ang v^4\mathbf 1_{\mathsf V}$. Since $M_b\le2F_b\le2G$ in $\mathsf V$, we have $\norm\chi_*^2\le CR^3\mathsf j$, and for small $\varepsilon$ we get $\mathsf j\le CR^7\mathsf t+C\varepsilon R^{q+6}\,\mathsf y$. Then let $\chi=\ang vG/F_b$ in $\mathsf B_0\setminus\mathsf V$ and zero else. There $|G|\le F_b$, so $|\chi|\le\ang v$ and $\norm\chi_*^2\le C\mathsf y$, and we get $\mathsf y\le CR^7\mathsf t+\mathsf j$. Together $\mathsf j+\mathsf y\le CR^7\mathsf t$. In $\mathsf B_0\setminus\mathsf V$ we have $\mathsf h[f|F_b]\le G^2/F_b$. In $\mathsf V$ we have $\mathsf h[f|F_b]\le f\log\frac f{F_b}\le CG\,(\ang v^2+\log^+f)$, and where $f\ge A_1$ we use Lemma~\ref{lem:Htail} for the logarithm. This proves the second claim.
+\end{proof}
+
+\subsection{The linear terms cancel}
+The next lemma is the center of the proof. Let $\hat Q=Q(\hat F,\hat F)$. \emph{Why the linear terms cancel.} Since $\log F_b-\psi=\log M_b$ is a collision invariant,
+\[
+\mathfrak D+\int Q(f,f)\,\psi\dd v=-\int Q(f,f)\,\log\frac f{F_b}\dd v ,
+\]
+and the logarithm is zero for $f=F_b$. So the derivative of this number at $F_b$ in the direction $G$ is $-\int G\,F_b^{-1}Q(F_b,F_b)\dd v$, and this is the negative of the term with $\hat Q$ in the lemma, if $\hat F$ is replaced by $F_b$. The proof shows this once more, with a remainder that is small for all $f$.
+\begin{lemma}\label{lem:Hcancel}
+At the points of $\mathcal G$ we have for small $\varepsilon$
+\[
+\mathfrak D+\int Q(f,f)\,\psi\dd v+\int_{\mathsf B_0}(f-\hat F)\,\frac{\hat Q}{\hat F}\dd v\ge\tfrac34\,\mathfrak D_\psi-C\,\varepsilon\,\mathsf e-C\,\varepsilon^{K_1} .
+\]
+\end{lemma}
+\begin{proof}
+We use the notation of the last proof. We may suppose that $\mathfrak D$ is finite. Then almost everywhere the products $\mathsf X$ and $\mathsf X'$ are both positive or both zero. Let $\lambda=\log\frac{\mathsf X'}{\mathsf X}$ in the first case and $\lambda=0$ in the second one, where $\Lambda=0$ too. Since $\mathsf X'-\mathsf X=\Lambda\lambda$, we have $(\mathsf X'-\mathsf X)(\lambda-\delta)=\Lambda(\lambda-\delta)^2+\delta\,(\mathsf X'-\mathsf X-\Lambda\delta)$, and so
+\begin{equation}\label{eq:HW}
+\mathfrak D+\int Q(f,f)\,\psi\dd v=\frac14\int|v-w|\,(\mathsf X'-\mathsf X)(\lambda-\delta)=\mathfrak D_\psi+\mathsf W_1,\qquad\mathsf W_1=\frac14\int|v-w|\,\delta\,(\mathsf X'-\mathsf X-\Lambda\delta).
+\end{equation}
+For $F_b$ in place of $f$ the number $\mathsf W_1$ is zero, because $\mathsf X'_0-\mathsf X_0=\Lambda_0\delta$. We subtract this. If the velocities before and after the collision are exchanged, then $\delta$ changes its sign. Hence
+\[
+\mathsf W_1=-\frac12\int|v-w|\,\delta\,(\mathsf X-\mathsf X_0)-\frac14\int|v-w|\,\delta^2\,(\Lambda-\Lambda_0).
+\]
+Let $\mathsf L_1$ and $\mathsf L_2$ be the partial derivatives of $\mathsf L$ at $(\mathsf X_0,\mathsf X'_0)$ and $\mathsf f=\Lambda-\Lambda_0-\mathsf L_1(\mathsf X-\mathsf X_0)-\mathsf L_2(\mathsf X'-\mathsf X'_0)$. Since $\mathsf L$ is symmetric, the exchange of the velocities shows that the terms with $\mathsf L_1$ and with $\mathsf L_2$ give the same integral. And
+\[
+\delta^2\,\mathsf L_1=\frac{\mathsf X'_0-\mathsf X_0}{\mathsf X_0}-\log\frac{\mathsf X'_0}{\mathsf X_0}=e^\delta-1-\delta .
+\]
+Therefore
+\[
+\mathsf W_1=-\frac12\int|v-w|\,(e^\delta-1)\,(\mathsf X-\mathsf X_0)-\frac14\int|v-w|\,\delta^2\,\mathsf f .
+\]
+On the other hand $Q(F_b,F_b)(v)=F_b(v)\int|v-w|\,F_b(w)\,(e^\delta-1)\dd\sigma\dd w$, and so with $G_0=G\,\mathbf 1_{\mathsf B_0}$
+\begin{equation}\label{eq:HW2}
+\mathsf W_2=\int_{\mathsf B_0}G\,\frac{Q(F_b,F_b)}{F_b}\dd v=\frac12\int|v-w|\,(e^\delta-1)\,\bigl(F_{b*}G_0+F_bG_{0*}\bigr).
+\end{equation}
+Since $\mathsf X-\mathsf X_0=F_{b*}G+F_bG_*+GG_*$, \emph{all terms that are linear in $G$ on $\mathsf B_0$ cancel exactly:}
+\begin{equation}\label{eq:Hexact}
+\mathsf W_1+\mathsf W_2=-\frac12\int|v-w|\,(e^\delta-1)\,\bigl(GG_*+F_{b*}(G-G_0)+F_b(G-G_0)_*\bigr)-\frac14\int|v-w|\,\delta^2\,\mathsf f .
+\end{equation}
+
+\emph{The first integral} is at most $C\varepsilon(\int\ang v\ang v_R^q|G|\dd v)^2+C\varepsilon\int_{\mathsf B_0^c}\ang v\ang v_R^q|G|\dd v\le C\varepsilon R^{2q}\,\mathsf t$ by \eqref{eq:Hdelta}, \eqref{eq:Hlocal} and Lemma~\ref{lem:Htail}.
+
+\emph{The second integral.} Let $\mathsf m(a,b)=\min\{(a-b)^2/b,\,|a-b|\}$. As in the proof of \eqref{eq:Hlog}, by Taylor's formula or because one of the differences is large, $|\mathsf f|\le C\,(\mathsf m(\mathsf X,\mathsf X_0)+\mathsf m(\mathsf X',\mathsf X'_0))$. By symmetry the integral is at most $C\varepsilon^2R^{2q}\int|v-w|\,\mathsf m(ff_*,F_bF_{b*})$. The function $\min\{z^2,|z|\}$ grows at most by the factor $9$ if $z$ is replaced by $3z$. So
+\[
+\mathsf m(ff_*,F_bF_{b*})\le9\,\bigl(F_{b*}\,\mathsf m(f,F_b)+F_b\,\mathsf m(f_*,F_{b*})+|G||G_*|\bigr).
+\]
+Since $\mathsf m(f,F_b)\le C\,\mathsf h[f|F_b]$ and $\mathsf m(f,F_b)\le|G|$, the integral over all velocities is at most $CR^7\mathsf t$ by \eqref{eq:Hlocal} and Lemma~\ref{lem:Htail}. Hence $|\mathsf W_1+\mathsf W_2|\le C\varepsilon^{1/2}\,\mathsf t$.
+
+\emph{From $F_b$ to $\hat F$.} We have $\hat F_b:=F_b/\hat F=M_b/\hat M=e^{\mathsf p}$ with a linear combination $\mathsf p$ of $1$, $v$ and $|v|^2$, whose coefficients are at most $C\varsigma$. \emph{This is the second place where the same $\psi$ is important.} First, $\hat Q/\hat F$ and $Q(F_b,F_b)/F_b$ are the integrals of $|v-w|\hat F_*(e^\delta-1)$ and of $|v-w|F_{b*}(e^\delta-1)$ with the same $\delta$. So they differ at most by $C\varepsilon\varsigma\ang v^{q+1}$, and
+\[
+\Bigl|\int_{\mathsf B_0}G\,\Bigl(\frac{\hat Q}{\hat F}-\frac{Q(F_b,F_b)}{F_b}\Bigr)\dd v\Bigr|\le C\,\varepsilon\,\varsigma\,\mathsf t^{1/2}\le C\,\varepsilon\,(\mathsf e+\mathsf t).
+\]
+\emph{This is linear in $G$, but it has the small factor $\varsigma$.} Second, the integral of $(F_b-\hat F)\hat Q/\hat F=(e^{\mathsf p}-1)\,\hat Q$ over $\R^3$ is the one of $(e^{\mathsf p}-1-\mathsf p)\,\hat Q$, because $\mathsf p$ is a collision invariant. Since $|\hat Q|\le C\varepsilon\ang v^{q+1}\hat M$ and $\kappa_0$ is small, it is at most $C\varepsilon\varsigma^2\le C\varepsilon\,\mathsf e$. The part outside of $\mathsf B_0$ is at most $C\varepsilon^{K_1}$. With $f-\hat F=G+(F_b-\hat F)$ the lemma follows.
+\end{proof}
+
+\section{The balance}\label{sec:Hbalance}
+\subsection{The identity}
+Let $\mathcal T=\partial_t+v_1\partial_x$, $\varphi=\bar\theta\psi$, and let $\mathsf a^{\mathrm A}=\partial_tu^{\mathrm A}+u^{\mathrm A}\partial_xu^{\mathrm A}$ and $\mathsf b^{\mathrm A}=\partial_xu^{\mathrm A}$. For a function $k(t,y)$ we have $\mathcal T[k(t,y(t,x))]=\partial_tk+\rho(v_1-u)\,\partial_yk$, and
+\begin{equation}\label{eq:HTF}
+\mathcal T\hat F=\partial_tF+\rho\,(v_1-u)\,\partial_yF-(\mathsf a^{\mathrm A}+c_1\,\mathsf b^{\mathrm A})\,\partial_{c_1}F .
+\end{equation}
+\begin{lemma}\label{lem:Hidentity}
+For $0\le t'\le t\le T/\varepsilon$ we have $\mathcal E(t)-\mathcal E(t')\le\int_{t'}^t\int\mathsf I\dd x\dd s$ with
+\begin{equation}\label{eq:HI}
+\mathsf I=-\bar\theta\,\Bigl(\mathfrak D+\int Q(f,f)\,\psi\dd v\Bigr)+\int\mathsf J\dd v,\qquad\mathsf J=(\mathcal T\bar\theta)\,\mathsf h[f|\hat F]-\bar\theta\,(f-\hat F)\,\mathcal T\log\hat F .
+\end{equation}
+Moreover, with $\mathsf k=\bar\theta\,(-\log\bar\rho+\frac32\log(2\pi\bar\theta)-1)$ and $\bar p=\bar\rho\,\bar\theta$
+\begin{align}
+\mathsf J&=(\mathcal T\bar\theta)\,f\log f+f\,\mathcal T\bigl(\mathsf k+\tfrac12|c|^2-\varphi\bigr)+\mathcal T(\bar\theta\hat F),\label{eq:HJ}\\
+\int\mathsf J\dd v&=\rho\,\partial_y\bar\theta\int(v_1-u)\,f\log f\dd v+\partial_t\bar\theta\int f\log f\dd v+\rho\,\partial_t\mathsf k-\rho\,(u-u^{\mathrm A})\,\mathsf a^{\mathrm A}\notag\\
+&\quad-\mathsf b^{\mathrm A}\int c_1^2f\dd v-\int f\,\mathcal T\varphi\dd v+\partial_t\bar p-\rho\,(u-u^{\mathrm A})\,\partial_y\bar p+\bar p\,\mathsf b^{\mathrm A} .\label{eq:HJint}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let first $f$ be smooth, positive and with rapid decay. Then $\mathcal T(\bar\theta\,\mathsf h[f|\hat F])=(\mathcal T\bar\theta)\,\mathsf h[f|\hat F]+\bar\theta\,Q(f,f)\log\frac f{\hat F}-\bar\theta\,(\frac f{\hat F}-1)\,\mathcal T\hat F$. The integral of $Q(f,f)\log\hat F$ over $v$ is the one of $Q(f,f)\,\psi$, because $\log\hat M$ is a collision invariant. This is \eqref{eq:HI}, at each point $(t,x)$. Since $\bar\theta\log\hat F+\bar\theta=-\mathsf k-\frac12|c|^2+\varphi$, we have $\bar\theta\,\mathsf h[f|\hat F]=\bar\theta f\log f+f\,(\mathsf k+\frac12|c|^2-\varphi)+\bar\theta\hat F$, and this gives \eqref{eq:HJ}. The integral of $\rho(v_1-u)f$ over $v$ is zero, and $\mathcal T\frac12|c|^2=-c_1(\mathsf a^{\mathrm A}+c_1\mathsf b^{\mathrm A})$. By (A3) the integrals of $\bar\theta\hat F$ and of $v_1\bar\theta\hat F$ are $\bar p$ and $u^{\mathrm A}\bar p$. So the last function in \eqref{eq:HJ} has the integral $\partial_t[\bar p(t,y(t,x))]+\partial_x[\bar p(t,y(t,x))\,u^{\mathrm A}]$, and \eqref{eq:HJint} follows. For the other solutions we approximate as in the proof of \cite[Lemma 8.2]{L}. This proof uses only that the parameters of the reference are bounded, Lipschitz continuous and constant for large $|x|$ on compact time intervals. The new terms are the ones with $\varphi$. By (A2) $\varphi$ is bounded, it has a compact support in $v$ and bounded derivatives in $t$, $y$ and $c$, and for a fixed solution $\rho$ and $\rho u$ are bounded. So $\mathcal T\varphi$ is bounded, and since $Q^\pm(f,f)$ are integrable over bounded sets of $(t,x,v)$, these terms pass to the limit.
+\end{proof}
+\emph{In \eqref{eq:HJ} the velocities occur only up to the power two beside $f$. In \eqref{eq:HI} there are third powers, but beside a difference.} We use \eqref{eq:HI} near the reference and for bounded velocities, and \eqref{eq:HJ} for all other velocities and all other gas.
+
+\subsection{The pointwise bound}
+Let $\gamma(t)=\varepsilon+\varepsilon R^{q+1}e^{-ct}$. So $\int_0^{T/\varepsilon}\gamma\dd t\le C$.
+\begin{proposition}\label{prop:Hpoint}
+For small $\varepsilon$ we have at almost every point
+\[
+\mathsf I\le-c\,\mathfrak D_\psi+C\,\gamma\,(\mathsf e+\mathsf z^2\,\mathbf 1_S)+C\,\varepsilon^2R^{2q+1}\,\rho^2\,r_b\,\mathbf 1_{\{\mathsf e\ge\kappa_0\}}+C\,(r\,\mathsf e^{1/2}+r^2)\,\mathbf 1_{S\cap\{\mathsf e<\kappa_0\}} .
+\]
+\end{proposition}
+\begin{proof}
+Outside of $S$ we have $\mathsf I=-\bar\theta\,\mathfrak D$ and $\psi=0$. Let $(t,x)\in S$.
+
+\emph{Far gas, $\mathsf e\ge\kappa_0$.} By the Cauchy--Schwarz inequality and \eqref{eq:Hdelta}
+\begin{equation}\label{eq:HQpsi}
+\Bigl|\int Q(f,f)\,\psi\dd v\Bigr|\le\tfrac18\,\mathfrak D+C\,\varepsilon^2R^{2q}\,(\rho^2\,r_b+\mathfrak D).
+\end{equation}
+The first term in \eqref{eq:HJint} is at most $\kappa\,\mathfrak D+C(\kappa)\,\varepsilon^2\rho^2r_b$ for each $\kappa>0$ by \cite[Lemma 8.4]{L}, whose proof uses only that $|\partial_y\bar\theta|\le C\varepsilon$. By \eqref{eq:Hmom} $\int\ang v^2f\le C\mathsf e$, and $|\int f\log f\dd v|\le\mathsf e+\int f\,|\log\hat F|\dd v+\rho+\bar\rho\le C\mathsf e$. So the other terms in \eqref{eq:HJint} without $\varphi$ are at most $C\varepsilon\,\mathsf e$. Finally
+\[
+|\mathcal T\varphi|\le C\,\varepsilon R^q\,(\varepsilon+e^{-ct})+C\,\varepsilon^2R^q\,\bigl(\ang v+\rho\,|v_1-u|\bigr),
+\]
+and since $\rho\int|v_1-u|f\dd v\le\iint|v_1-w_1|ff_*\dd w\dd v\le C(\rho^2r_b+\mathfrak D)$, the integral of $f\,|\mathcal T\varphi|$ is at most $C\,\gamma\,\mathsf e+C\varepsilon^2R^q(\rho^2r_b+\mathfrak D)$. We add this and use \eqref{eq:HDcomp}.
+
+\emph{Near gas with much dissipation, $\mathsf e<\kappa_0$ and $\mathfrak D(g)\ge R^{-A}$.} Here $\rho$ and $r_b$ are between two constants and $1\le CR^A\,\mathfrak D$. The first term in \eqref{eq:HJint} is at most $C\varepsilon(1+\mathfrak D)$ by \cite[Corollary 7.3]{L}, and the other ones at most $C\varepsilon R^{q+1}(1+\mathfrak D)$. So all these terms are at most $C\varepsilon R^{q+1+A}\,\mathfrak D$. With \eqref{eq:HQpsi} $\mathsf I\le-\frac12\bar\theta\,\mathfrak D$ for small $\varepsilon$, and $\mathfrak D_\psi\le4\,\mathfrak D$ by \eqref{eq:HDcomp}.
+
+\emph{The points of $\mathcal G$.} \emph{Velocities outside of $\mathsf B_0$.} There $\varphi=0$. By \eqref{eq:HJ} the integral of $|\mathsf J|$ over these velocities is at most
+\[
+C\,\varepsilon\int_{\mathsf B_0^c}\bigl(\ang v\,f\,|\log f|+\ang v^2f+\ang v^3\hat M\bigr)\dd v\le C\,\varepsilon\,(\mathsf t+\mathsf e)
+\]
+by Lemma~\ref{lem:Htail} and the last inequality in \eqref{eq:Hmom}.
+
+\emph{Velocities in $\mathsf B_0$.} We compare \eqref{eq:HTF} with (A4). Since $\rho(v_1-u)=\rho\,c_1-\rho\,(u-u^{\mathrm A})$,
+\begin{equation}\label{eq:HR}
+\mathcal T\hat F=\hat Q+\mathsf R_0+\mathsf R_1,\qquad\mathsf R_1=\bigl((\rho-\bar\rho)\,c_1-\rho\,(u-u^{\mathrm A})\bigr)\,\partial_yF-\bigl(\mathsf a^{\mathrm A}-\bar{\mathsf a}+c_1(\mathsf b^{\mathrm A}-\bar{\mathsf b})\bigr)\,\partial_{c_1}F ,
+\end{equation}
+where $\bar{\mathsf a}=\partial_t\bar u$ and $\bar{\mathsf b}=\bar\rho\,\partial_y\bar u$ at the point $(t,y(t,x))$. The functions $\mathsf a^{\mathrm A}$ and $\mathsf b^{\mathrm A}$ are the values of the same functions at $(t,y^{\mathrm A}(t,x))$. So the differences are at most $C\varepsilon\mathsf z$, and by \eqref{eq:Hmom}
+\[
+|\mathsf R_1|\le C\,\varepsilon\,(\mathsf e^{1/2}+\mathsf z)\,\ang v^3\,\hat F\qquad(v\in\mathsf B_0).
+\]
+\emph{In $\mathsf I$ this function stands beside $f-\hat F$. So every term with $\mathsf R_1$ is quadratic.} With \eqref{eq:HI} and $\mathcal T\log\hat F=\mathcal T\hat F/\hat F$ we get
+\begin{align*}
+\mathsf I&\le-\bar\theta\,\Bigl(\mathfrak D+\int Q(f,f)\,\psi\dd v+\int_{\mathsf B_0}(f-\hat F)\,\frac{\hat Q}{\hat F}\dd v\Bigr)+\int_{\mathsf B_0}(\mathcal T\bar\theta)\,\mathsf h[f|\hat F]\dd v\\
+&\quad-\bar\theta\int_{\mathsf B_0}(f-\hat F)\,\frac{\mathsf R_0+\mathsf R_1}{\hat F}\dd v+C\,\varepsilon\,(\mathsf t+\mathsf e).
+\end{align*}
+The first bracket is estimated in Lemma~\ref{lem:Hcancel}. We use $f-\hat F=G+(F_b-\hat F)$, where $|F_b-\hat F|\le C\varsigma\,\ang v^2(\hat M+M_b)$ and $\varsigma\le C\mathsf e^{1/2}$, and Lemma~\ref{lem:Hlocal} with $l=q+4$.
+
+\emph{The heat flux.} With $\mathsf p=\log(F_b/\hat F)$ as in the proof of Lemma~\ref{lem:Hcancel}
+\begin{equation}\label{eq:Hthree}
+\mathsf h[f|\hat F]=\mathsf h[f|F_b]+G\,\mathsf p+\mathsf h[F_b|\hat F].
+\end{equation}
+Since $|\mathcal T\bar\theta|\le C\varepsilon\ang v$, the integral with $\mathcal T\bar\theta$ is at most $C\varepsilon\,(R^7\mathsf t+\varsigma\,\mathsf t^{1/2}+\varsigma^2)\le C\varepsilon^{1/2}\,\mathsf t+C\varepsilon\,\mathsf e$. \emph{Powers of $R$ stand only beside $\mathsf t$, because the last function in \eqref{eq:Hthree} has a Gaussian weight.}
+
+\emph{The terms with $\mathsf R_1$ and $\mathsf R_0$.} The first ones are at most $C\varepsilon(\mathsf e^{1/2}+\mathsf z)(\mathsf t^{1/2}+\mathsf e^{1/2})\le C\varepsilon\,(\mathsf e+\mathsf z^2+\mathsf t)$. The ones with $\mathsf R_0$ are at most $C\,r\,(\mathsf t^{1/2}+\mathsf e^{1/2})\le\kappa\,\mathsf t+C_\kappa\,(r^2+r\,\mathsf e^{1/2})$, and the velocities with $|c|\ge\frac12R_*$ give at most $C\varepsilon R^q\,\mathsf t$ by Lemma~\ref{lem:Htail}. We choose $\kappa$ small and then $\varepsilon$ small. Since $\varepsilon^{K_1}\le r^2$, the proposition is proved.
+\end{proof}
+
+\section{Dense gas, the displacement, and the end of the proof}\label{sec:Hproof}
+\subsection{Dense gas}
+In \cite[Lemma 7.7]{L} the collisions of dense gas were bounded by means of the whole dissipation. But near the flow $\mathfrak D$ is of the order $\varepsilon^2$ even for the best solutions, and its integral is of the order one. This would be too much now. \emph{Only $\mathfrak D_\psi$ is needed:}
+\begin{lemma}\label{lem:Hdense}
+Let $f$ be a solution as in Section~\ref{sec:Iflows}, on a time interval $I$, and let $\psi$ be a bounded measurable function. Let $G_\Lambda(v)=\Lambda e^{-\beta|v|^2}$ with $\beta>0$ and $\Lambda\ge1$, let $m$ be the supremum over $t\in I$ of the mass of $(f-G_\Lambda)_+$, and let $m_1(t)=\iint(1+|v|)(f-\frac12G_\Lambda)_+\dd v\dd x$. Let $\eta=\sup|\Delta\psi|$ and $\mathsf D_\psi=\int_I\int\mathfrak D_\psi\dd x\dd t$. If $(1+m)\,\eta\le c$ with a small constant $c$, then
+\[
+\int_I\int\!\!\iint|v-w|\,(f-G_\Lambda)_+\,(f_*-G_{\Lambda*})_+\dd v\dd w\dd x\dd t\le C\,\Bigl(m^2+(1+m)^2\,\mathsf D_\psi+(1+m)\,\Lambda\int_Im_1\dd t\Bigr).
+\]
+The constants depend only on $\beta$.
+\end{lemma}
+\begin{proof}
+We follow the proof of \cite[Lemma 7.7]{L}. Let $N$ be the left side, $\mathsf X=ff_*$, $\mathsf X'=f'f'_*$, and let $K$ be the integral of $|v-w||\mathsf X'-\mathsf X|$ over the collisions with $f(v)>G_\Lambda(v)$, over $x$ and over $I$. There it is shown that
+\[
+N\le2\,(m^2+mK)+2K+C\Lambda\int_Im_1\dd t,\qquad J:=\int_I\int\!\!\int|v-w|\,\mathsf X\,\mathbf 1_{\{f>G_\Lambda\}}\dd x\dd t\le N+C\Lambda\int_Im_1\dd t .
+\]
+Only the bound for $K$ is new. We have $|\mathsf X'-\mathsf X|\le|\mathsf X'-\mathsf X-\Lambda_{\mathsf X}\Delta\psi|+\eta\,\Lambda_{\mathsf X}$ where $\Lambda_{\mathsf X}=\mathsf L(\mathsf X,\mathsf X')$ is the logarithmic mean. (It has nothing to do with the level $\Lambda$.) It is at most $\frac12(\mathsf X+\mathsf X')\le\mathsf X+\frac12|\mathsf X'-\mathsf X|$, and the first term is $\Lambda_{\mathsf X}\,|\log\frac{\mathsf X'}{\mathsf X}-\Delta\psi|$. So
+\[
+K\le2\,\bigl(\mathsf D_\psi\,(J+K)\bigr)^{1/2}+\eta\,(J+K),\qquad\text{and hence}\quad K\le C\,\mathsf D_\psi+C\,(\mathsf D_\psi J)^{1/2}+C\,\eta\,J .
+\]
+We insert this in the bound for $N$ and use $C(1+m)(\mathsf D_\psi J)^{1/2}\le\frac14J+C(1+m)^2\mathsf D_\psi$ and $C(1+m)\,\eta\,J\le\frac14J$. As there, $N$ and $J$ are finite on compact parts of $I$, and so is $K\le J+C\,\mathsf D_\psi$: where $\mathsf X'>2\mathsf X$, we have $\log\frac{\mathsf X'}{\mathsf X}-\Delta\psi\ge\frac12\log2$, and else $|\mathsf X'-\mathsf X|\le\mathsf X$.
+\end{proof}
+
+\subsection{The displacement}
+\begin{lemma}\label{lem:HZ}
+For $0\le s\le t$ let $S(s)=\{x:(s,x)\in S\}$, and let $\mathcal E_*$ be the supremum of $\mathcal E$ on $[0,t]$. Then $\int_{S(s)}\mathsf z(s,x)^2\dd x\le C\,\mathcal E_*$, and $S(s)$ is contained in an interval of the length $C(\varepsilon^{-1}+\mathcal E_*)$. Moreover
+\[
+\iint\mathsf h[f|F^{\mathrm A}](s)\dd v\dd x\le C\,\Bigl(\mathcal E(s)+\int_{S(s)}\mathsf z^2\dd x\Bigr),\qquad\mathcal E(s)\le C\,\sup_{s'\le s}\iint\mathsf h[f|F^{\mathrm A}](s')\dd v\dd x ,
+\]
+and for $s=0$ the entropies and the integral of $\mathsf z^2$ are at most $C\iint\mathsf h[f_0|F^{\mathrm A}(0)]\dd v\dd x$.
+\end{lemma}
+\begin{proof}
+By (A3) $\partial_x\mathsf Y=\rho-\rho^{\mathrm A}$ and $\partial_t\mathsf Y=-\rho u+\rho^{\mathrm A}u^{\mathrm A}$ are at most $\int\ang v|f-\hat F|\dd v+C\varepsilon|\mathsf Y|$, and also at most $\int\ang v|f-F^{\mathrm A}|\dd v$. With this the first two claims are proved as \cite[Lemma 8.6]{L}, and in the same way the integral of $\mathsf z^2$ over $S(s)$ is at most $C$ times the supremum in the lemma. For the rest let $F_1$, $F_2$ be the two functions $\hat F$ and $F^{\mathrm A}$ in any order. On $S$ we have $|\log(F_1/F_2)|\le C\,\mathsf z\,\ang v^2$, because the parameters of the Maxwellians differ at most by $C\mathsf z$ and the functions $\psi$ at most by $C\varepsilon\mathsf z\,\ang v_R^q$, and outside of $S$ they are equal. With $\mathsf h[f|F_2]=\mathsf h[f|F_1]+(f-F_1)\log\frac{F_1}{F_2}+\mathsf h[F_1|F_2]$ and $s|f-F_1|\le\mathsf h[f|F_1]+F_1(e^s-1-s)$ for $s=c\,\mathsf z\,\ang v^2$ with a small $c$ we get $\int\mathsf h[f|F_2]\dd v\le C\int\mathsf h[f|F_1]\dd v+C\,\mathsf z^2\,\mathbf 1_S$, because $\mathsf z\le1$ and the integral of $\mathsf h[F_1|F_2]$ is at most $C\mathsf z^2$ too.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:Hgeneral}}
+Let $H_0=H(f_0|F^{\mathrm A}(0))$ in the original units. The parameters of $F^{\mathrm A}$ and of the local Maxwellian $M^{\mathrm E}$ of the flow of Euler differ at most by $C\varepsilon$ on an interval of bounded length and are equal outside of it, and $|\psi|\le C\varepsilon\ang v_R^q\le C$. (At the same mass coordinate this is (A1). The mass coordinate $y$ is at the point $\int_0^t\bar u(s,0)\dd s+\int_0^y\bar\tau(t,z)\dd z$, and so on a bounded interval the mass coordinates that belong to one point $x$ differ at most by $C\varepsilon$ too.) So as in the last proof, with $s=c\,\varepsilon\ang v^2$ and with $s=|\psi|$, each of the entropies relative to $F^{\mathrm A}$ and to $M^{\mathrm E}$ is at most $C$ times the other one plus $C\varepsilon^2$. So \cite[Theorem 1.7]{L} gives
+\begin{equation}\label{eq:Hfirst}
+H\bigl(f(t)\,|\,F^{\mathrm A}(t)\bigr)\le C\,(H_0+\varepsilon^2)\qquad(0\le t\le T).
+\end{equation}
+If $H_0\ge\varepsilon^2$, the proposition is proved. If $\varepsilon\ge\varepsilon_3$ with a constant $\varepsilon_3$, it is proved too, because $\mathsf r\ge c\,\varepsilon^{K_0-1}$. So let $H_0\le\varepsilon^2$ and $\varepsilon\le\varepsilon_3$ with a small $\varepsilon_3$. In the units of the mean free path \eqref{eq:Hfirst} and Lemma~\ref{lem:HZ} give
+\begin{equation}\label{eq:Hsmall}
+\mathcal E(t)\le C\,\varepsilon\qquad(0\le t\le T/\varepsilon).
+\end{equation}
+Let $\mathcal E_*(t)=\sup_{[0,t]}\mathcal E$ and $\mathsf D_\psi=\int_0^t\int\mathfrak D_\psi\dd x\dd s$. This is finite. Indeed, the integral of $\mathfrak D$ is finite, because the solution is bounded in $\norm\cdot_p$, see Step 1 of the proof in \cite[Section 8.5]{L}. We have $\mathfrak D_\psi=\mathfrak D$ outside of $S$, and on $S$, which is bounded, we use \eqref{eq:HDcomp}. (These bounds are not uniform, and we use only that the number is finite.) We integrate Proposition~\ref{prop:Hpoint}.
+
+\emph{Far gas.} Let $\Lambda=\varepsilon^{-1/2}$. Where $\mathsf e\ge\kappa_0$ and $\rho\le C_1\Lambda$, we have $\rho\,r_b\le C\mathsf e$ as in the proof of \cite[Lemma 8.5]{L}, and so $\varepsilon^2R^{2q+1}\rho^2r_b\le C\varepsilon^{3/2}R^{2q+1}\,\mathsf e\le\varepsilon\,\mathsf e$. Where $\rho\ge C_1\Lambda$ with a large $C_1$, $\rho^2r_b$ is at most $C$ times the integral over $v$ and $w$ in Lemma~\ref{lem:Hdense}, by \cite[(7.19)]{L}. Here $\beta>0$ is a constant that depends only on the flow, with $\hat F\le Ce^{-2\beta|v|^2}$. So $m\le C\mathcal E_*\le C\varepsilon$ and $m_1(s)\le C\mathcal E(s)$ as in \cite[(8.10)]{L}. So this part contributes at most
+\[
+C\,\varepsilon^2R^{2q+1}\bigl(\mathcal E_*^2+\mathsf D_\psi+\varepsilon^{-1/2}\,\varepsilon^{-1}\,\mathcal E_*\bigr)\le\varepsilon^{1/4}\,(\mathcal E_*+\mathsf D_\psi).
+\]
+
+\emph{Near gas.} By Lemma~\ref{lem:HZ} and \eqref{eq:Hsmall} the length of $S(s)$ is at most $C/\varepsilon$. By (A4) $r\le C\mathsf r$. So
+\[
+\int_0^t\!\int_{S(s)}(r\,\mathsf e^{1/2}+r^2)\dd x\dd s\le C\int_0^tr\,\Bigl(\frac{\mathcal E_*}\varepsilon\Bigr)^{1/2}\dd s+\frac C\varepsilon\,\mathsf r\int_0^tr\dd s\le\tfrac18\,\mathcal E_*+C\,\frac{\mathsf r^2}\varepsilon .
+\]
+
+\emph{Conclusion.} With Lemma~\ref{lem:HZ} for $\mathsf z$ we get for small $\varepsilon$
+\[
+\mathcal E(t)+c\,\mathsf D_\psi(t)\le\mathcal E(0)+\tfrac14\,\mathcal E_*(t)+C\,\frac{\mathsf r^2}\varepsilon+C\int_0^t\gamma(s)\,\mathcal E_*(s)\dd s .
+\]
+The integral of $\gamma$ is bounded. So Gronwall's inequality gives
+\begin{equation}\label{eq:Hend}
+\mathcal E_*(T/\varepsilon)+\mathsf D_\psi(T/\varepsilon)\le C\,\Bigl(\mathcal E(0)+\frac{\mathsf r^2}\varepsilon\Bigr)\le\frac C\varepsilon\,\bigl(H_0+\mathsf r^2\bigr),
+\end{equation}
+and Lemma~\ref{lem:HZ} gives the claim.\hfill\qed
+
+\section{Proof of the theorems}\label{sec:Hmain}
+\subsection{The upper bound in Theorem~\ref{thm:Horder}}
+Let $F^{\mathrm A}$ be the approximate solution of Lemma~\ref{lem:Hexp} for $n=k+1$ with $U_{k+1}(0)=0$. So $\mathsf r=C\varepsilon^{k+1}$. The function $F_k$ is formed with one term less and, as in Section~\ref{sec:Iflows}, without $\alpha$ and $\beta$, which are small of the order $\varepsilon^{k+2}$ in $F^{\mathrm A}$. So the parameters of $F_k$ and $F^{\mathrm A}$ differ at most by $C\varepsilon^{k+1}$, the mass coordinates too, and the functions $\psi$ at most by $C\varepsilon^{k+1}\ang v^q$, on an interval of bounded length in the original units. As in Lemma~\ref{lem:HZ}
+\begin{equation}\label{eq:Hchange}
+H(f|F_k)\le C\,\bigl(H(f|F^{\mathrm A})+\varepsilon^{2k+2}\bigr),\qquad H(f|F^{\mathrm A})\le C\,\bigl(H(f|F_k)+\varepsilon^{2k+2}\bigr)
+\end{equation}
+for all $f\ge0$. (For the difference of the functions $\psi$ we use $s=c\,\varepsilon^{k+1}\ang v_R^q$, which is at most $c\ang v^2$. If the numbers $b$ of the two cut-offs are not the same, then there is another difference. It is bounded and lives at velocities that are larger than a power of $1/\varepsilon$, and so it costs less than every power of $\varepsilon$.) With Proposition~\ref{prop:Hgeneral} this gives \eqref{eq:Horder} for small $\varepsilon$. For $\varepsilon_3\le\varepsilon\le\varepsilon_1$ it follows from \eqref{eq:Hfirst} with $F_k$ in place of $F^{\mathrm A}$, because the fields of $F_k$ lie in a compact set of states and $\psi$ is bounded.
+
+\subsection{The lower bound}
+For $k=0$ this is a part of \cite[Theorem 1.7]{L}. Let $k\ge1$. We follow \cite[Section 13.5]{L}. In the units of the mean free path and on bounded sets of velocities
+\[
+(\partial_t+v_1\partial_x)F_k-Q(F_k,F_k)=-\varepsilon^{k+1}\,F_0\,\mathcal L\psi_{k+1}+O(\varepsilon^{k+2}),
+\]
+because $\psi_{k+1}$ removes the term of the order $\varepsilon^{k+1}$ in the proof of Lemma~\ref{lem:Hexp}. Let $\mathcal L\psi_{k+1}\ne0$ somewhere. Then there are smooth functions $\zeta(t,x)$ with a compact support in $(0,T)\times\R$ and $\chi(v)$ with a compact support for which the integral of $\zeta\chi F_0\,\mathcal L\psi_{k+1}$ is a number $\ell\ne0$. Let the supremum in the theorem be $\delta\varepsilon^{2k+2}$ with $\delta\le1$. In the units of the mean free path the entropy of $f$ relative to $F_k$ is at most $\delta\varepsilon^{2k+1}$ at all times. We test the equation for $f-F_k$ with $\zeta(\varepsilon t,\varepsilon x)\,\chi(v)$ and get for small $\varepsilon$
+\[
+\tfrac12\,|\ell|\,\varepsilon^{k-1}\le C\,\varepsilon\iiint_{\operatorname{supp}\zeta\chi}|f-F_k|\dd v\dd x\dd t+C\iint_{\operatorname{supp}\zeta}\Bigl|\int\bigl(Q(f,f)-Q(F_k,F_k)\bigr)\chi\dd v\Bigr|\dd x\dd t .
+\]
+Let $\mathsf e=\int\mathsf h[f|F_k]\dd v$. The support of $\zeta$ has the length and the duration $C/\varepsilon$. By \eqref{eq:Hmom} for $F_k$ and the Cauchy--Schwarz inequality the first term is at most $C(\delta\varepsilon^{2k+1}+\varepsilon^{-1/2}(\delta\varepsilon^{2k+1})^{1/2})\le C\varepsilon^k$. Where $\mathsf e\le1$, the second integrand is at most $C\mathsf e^{1/2}$, and this part is at most $C\varepsilon^{-1}\cdot\varepsilon^{-1/2}(\delta\varepsilon^{2k+1})^{1/2}=C\delta^{1/2}\varepsilon^{k-1}$. Where $\mathsf e>1$, the second integrand is at most $C(\rho^2r_b+\mathfrak D+\mathsf e)$. By \eqref{eq:Hchange} $H(f_0|F^{\mathrm A}(0))\le C\varepsilon^{2k+2}\le\varepsilon^2$ for small $\varepsilon$, and so by \eqref{eq:Hend} $\mathcal E_*+\mathsf D_\psi\le C\varepsilon^{2k+1}$. If $\mathsf e>1$ at a point, then there the integral of $\mathsf h[f|\hat F]$, with the mixed reference of $F^{\mathrm A}$, is at least a constant, or $\mathsf z\ge c$ and the point belongs to $S$. (Outside of $S$ all these references are equal, if $C_0$ is large.) At each time the points where only the second is true have at most the measure $C\varepsilon^{2k+1}$ by Lemma~\ref{lem:HZ}, and $\rho^2r_b\le C$ there. So, as in the last proof and with \eqref{eq:HDcomp}, this part is at most $C(\varepsilon^{-1/2}\cdot\varepsilon^{-1}+1)\,\varepsilon^{2k+1}\le C\varepsilon^{2k-1/2}\le C\varepsilon^{k+1/2}$. Altogether $|\ell|\le C\,(\delta^{1/2}+\varepsilon^{1/2})$, and so $\delta\ge c$ for small $\varepsilon$. Since the supremum is also at least $H(f_0|F_k(0))$, the lower bound is proved. That the condition holds for $k=0$, for $k=1$ and for infinitely many other $k$ if the flow is not constant, is shown in Lemmas~\ref{lem:Hsharp} and~\ref{lem:Hnever}.\hfill\qed
+\begin{lemma}\label{lem:Hsharp}
+Let the flow of Euler not be constant, $(\rho,u,\theta)=(\rho_0,u_0,\theta_0)$, $\mathcal L=\mathcal L_{M[U_0]}$ and $\delta_1=\Delta\psi_1$. Then $\mathcal L\psi_1$ does not vanish identically. Let $\mathsf P_3(t,y,c)$ be a polynomial in $c$ of a degree of at most three, whose cubic part is a multiple of $c_1|c|^2$, and let $g(t,y,c)$ grow at most like a power of $|c|$. Then the function
+\begin{equation}\label{eq:Hm}
+\mathsf m=\bigl(\partial_t+\rho\,c_1\partial_y-(\partial_tu+\rho\,c_1\partial_yu)\,\partial_{c_1}\bigr)\psi_1+\mathsf P_3-\int|v-w|\,M[U_0](w)\,\bigl(\tfrac12\,\delta_1^2+g(w)\,\delta_1\bigr)\dd\sigma\dd w
+\end{equation}
+does not vanish identically. In particular $\mathcal L\psi_2$ does not vanish identically, for every choice of $U_1(0)$.
+\end{lemma}
+\begin{proof}
+\emph{There is a point with $\partial_y\theta\ne0$.} Suppose that $\partial_y\theta=0$ everywhere. For large $|y|$ the flow does not depend on $t$, and so $\theta$ is constant. The equation of the energy gives $\partial_yu=0$, hence $u$ is constant too, and the equation of the momentum gives $\partial_y\rho=0$. So the flow is constant. \emph{A flow that is not constant has a heat flux.}
+
+At the first order \eqref{eq:Hformal} gives
+\begin{equation}\label{eq:Hfirstorder}
+-\mathcal L\psi_1=\rho\,\partial_yu\,\frac{c_1^2-\frac13|c|^2}\theta+\rho\,\frac{\partial_y\theta}{\theta^2}\,c_1\Bigl(\frac{|c|^2}2-\frac52\,\theta\Bigr),
+\end{equation}
+and this is not zero where $\partial_y\theta\ne0$.
+
+\emph{The second order.} Let $\mathsf g_1$ be the term of the order $\varepsilon$ of $\log M[U_0+\varepsilon U_1]$. The logarithm of a Maxwellian $M[U]$ is a polynomial in $c$ whose part of the degree two is a multiple of $|c|^2$. So on the left side of \eqref{eq:Hformal} the terms of the second order are the first term in \eqref{eq:Hm} and a polynomial $\mathsf P_3$ as in the lemma. On the right side they are $-\mathcal L\psi_2$ and the integral in \eqref{eq:Hm} with $g=\psi_1+\mathsf g_1$. Hence $-\mathcal L\psi_2=\mathsf m$, and it remains to prove the claim on $\mathsf m$.
+
+Suppose that $\mathsf m=0$ everywhere. Let $\mathsf Z(c)=\int|v-w|\,M[U_0](w)\,\delta_1^2\dd\sigma\dd w$ for the velocity $c$ of the first particle, and let $\mathsf T$ be the sum of the first two terms in \eqref{eq:Hm}. By the Cauchy--Schwarz inequality the integral with $g$ is at most $C\ang c^{1/2}\,\mathsf Z^{1/2}$. So
+\begin{equation}\label{eq:Hlower}
+\mathsf T\ge\tfrac14\,\mathsf Z-C\ang c,\qquad\mathsf Z\ge\frac{(\mathcal L\psi_1)^2}{\nu}\ge c\,\frac{(\mathcal L\psi_1)^2}{\ang c},
+\end{equation}
+where the second inequality is again the one of Cauchy and Schwarz, because $\mathcal L\psi_1=-\int|v-w|M[U_0](w)\,\delta_1\dd\sigma\dd w$. By \cite[Lemma 6.3]{L} $\psi_1$, its derivatives in $c$ and $c\cdot\nabla_c\psi_1$ are at most $C\ang c^3$. The same is true for $\partial_t\psi_1$ and $\partial_y\psi_1$, because $\theta$ occurs in $\psi_1$ only as a factor and in $\theta^{-1/2}c$. So $\mathsf T\le C\ang c^4$. But at a point with $\partial_y\theta\ne0$ we have $|\mathcal L\psi_1|\ge c\,|c|^3$ for $c=|c|e_1$ and large $|c|$, and so $\mathsf Z\ge c\,|c|^5$. This contradicts \eqref{eq:Hlower}.
+\end{proof}
+
+\subsection{The series does not stop}\label{sec:Hnever}
+Is $\mathcal L\psi_{k+1}$ different from zero for larger $k$ too? We look at large velocities. A very fast particle with the velocity $|c|\,\omega$, $\omega\in\Sph$, meets slow partners, and it has nearly the velocities $|c|\,u^{1/2}\omega'$ and $|c|\,(1-u)^{1/2}\omega''$ afterwards, with
+\[
+u=\tfrac12(1+\omega\cdot\sigma),\qquad\omega'=\frac{\omega+\sigma}{|\omega+\sigma|},\qquad\omega''=\frac{\omega-\sigma}{|\omega-\sigma|} .
+\]
+The number $u$ is uniform on $[0,1]$, and $\omega\cdot\omega'=u^{1/2}$, $\omega\cdot\omega''=(1-u)^{1/2}$. We fix a point $(t,y)$ with $\partial_y\theta\ne0$ and let $\lambda_0=\partial_y\theta/(2\theta^2)$ there.
+\begin{lemma}\label{lem:Hgrowth}
+At this point there are continuous functions $g_j$ on $\Sph$ with
+\[
+\psi_j(t,y,r\omega)=r^{2j}\,\bigl(g_j(\omega)+o(1)\bigr)\qquad(r\to\infty),\quad j\ge1,
+\]
+uniformly in $\omega$. Let $\mathsf d_j(\omega,\sigma)=u^jg_j(\omega')+(1-u)^jg_j(\omega'')-g_j(\omega)$. Then for every $\omega$ the formal power series in $s$ satisfy
+\begin{equation}\label{eq:Hcascade}
+\int_{\Sph}\exp\Bigl(\sum_{j\ge1}s^j\,\mathsf d_j(\omega,\sigma)\Bigr)\dd\sigma=1+\lambda_0\,s\,\omega_1 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Bounds.} The proof of Lemma~\ref{lem:Hexp} shows by induction that $\psi_j$ and its derivatives in $t$, $y$ and $c$ are at most $C_n\ang c^n$ for every $n>2j$. For, in $\mathsf S_j$ the derivatives of $\psi_{j-1}$ have at most one factor $c_1$, the terms from $\log M[U]$ are polynomials of the degree three, and the collision terms are integrals of $|v-w|\,M(w)$ times products of functions $\Delta\psi_i$, $\psi_i(w)$ and polynomials in $w$ whose orders have the sum $j$. If each factor of the order $i$ is at most $C\ang c^{2i+\eta}$ with a small $\eta>0$, then the product exceeds the power $2j$ at most by a small number too. Then \cite[Lemma 6.3]{L} is used. (For derivatives in $c$ we write the operator again as an integral over $\sigma$ and $v-w$.)
+
+\emph{The case $j=1$.} From here on $v$, $w$, $v'$ and $w'$ are the velocities relative to $ue_1$, so that $v=c$, and $M(w)$ is a function of $|w|$. By the symmetry under rotations \eqref{eq:Hfirstorder} gives $\psi_1=\mathsf w_1+\mathsf w_2$, where $\mathsf w_l=(1+|c|^2)\,\mathsf b_l(|c|)\,Y_l(\omega)$ with $Y_1=\omega_1$ and $Y_2=\omega_1^2-\frac13$, and $|\mathsf b_l|\le C_n\ang c^{n-2}$ for $n>2$. We divide the equation for $\mathsf w_l$ by $\nu(c)=\rho\,|c|\,(1+o(1))$. In the gain term we first take the mean over the common rotations of $w$ and $\sigma$ around $\omega$. They do not change $|v'|$, and the mean of $Y_l(v'/|v'|)$ is $P_l(\omega\cdot v'/|v'|)\,Y_l(\omega)$ with the Legendre polynomial $P_l$. So
+\begin{equation}\label{eq:Hradial}
+\mathsf b_l(|c|)=\frac1\nu\int|v-w|\,M(w)\sum_{V\in\{v',w'\}}\frac{1+|V|^2}{1+|c|^2}\,P_l\Bigl(\omega\cdot\frac V{|V|}\Bigr)\,\mathsf b_l(|V|)\dd\sigma\dd w+\varrho_l(|c|),
+\end{equation}
+where $\varrho_1\to-\lambda_0$ and $\varrho_2\to0$ for $|c|\to\infty$. If $\mathsf b_l$ is bounded, then by dominated convergence the upper limit of the absolute value of the integral is at most $\kappa_l=2\int_0^1u\,|P_l(u^{1/2})|\dd u$ times the one of $|\mathsf b_l|$, and
+\[
+\kappa_1=2\int_0^1u^{3/2}\dd u=\tfrac45,\qquad\kappa_2=\int_0^1u\,|3u-1|\dd u=\tfrac{29}{54} .
+\]
+\emph{And $\mathsf b_l$ is bounded.} For a small $\eta>0$ and $R\ge1$ let $\Theta_R$ be the supremum of $|\mathsf b_l(r)|\,(1+r/R)^{-\eta}$. It is finite. Since $(1+|V|/R)/(1+|c|/R)\le\max\{1,|V|/|c|\}$, and the upper limit of this number for $|c|\to\infty$ is one, \eqref{eq:Hradial} gives $|\mathsf b_l(r)|\,(1+r/R)^{-\eta}\le\frac9{10}\,\Theta_R+C$ for $r\ge r_0$, where $r_0$ and $C$ do not depend on $R$. So $\Theta_R\le C$, and we let $R\to\infty$. Now $\mathsf b_2\to0$, because $\kappa_2<1$. The constant $-5\lambda_0$ satisfies the equation for $\mathsf b_1$ up to $o(1)$. So $\mathsf b_1\to-5\,\lambda_0$ in the same way, and $g_1=-5\,\lambda_0\,\omega_1$. The integral of $\mathsf d_1$ is $\lambda_0\,\omega_1$, and this is the first order of \eqref{eq:Hcascade}.
+
+\emph{The step to $j\ge2$.} Let the first claim be true for all smaller indices. So $|\psi_i|\le C\ang c^{2i}$ for $i<j$. We compare the terms of the order $j$ in \eqref{eq:Hformal}. The left side is at most $C\ang c^{2j}$: for $\psi_{j-1}$ we use the bounds above with $n=2j-1>2(j-1)$, there is at most one more factor $c_1$, and the polynomials from $\log M[U]$ have at most the degree $3\le2j$. On the right side the terms with a factor $\psi_i(w)$ or a polynomial in $w$ from $\log M[U]$, $i\ge1$, contain only products of functions $\Delta\psi_{i'}$ whose orders have a sum of at most $j-1$. So they are at most $C\ang c^{2j-1}$. The others are the integral of $|v-w|\,M(w)$ times $\Delta\psi_j+\mathsf X_j$, where $\mathsf X_j$ is the term of the order $\varepsilon^j$ in the exponential of $\sum_{i<j}\varepsilon^i\Delta\psi_i$. For fixed $w$, almost every $\sigma$ and $|c|\to\infty$ we have $|c|^{-2i}\Delta\psi_i\to\mathsf d_i(\omega,\sigma)$, and $|c|^{-2i}|\Delta\psi_i|\le C\ang w^{2i}$ for $|c|\ge1$. The same is true if $\omega$ moves to a limit while $|c|\to\infty$, since the functions $g_i$ are continuous. So by dominated convergence, uniformly in $\omega$,
+\[
+\int|v-w|\,M(w)\,\mathsf X_j\dd\sigma\dd w=\rho\,|c|^{2j+1}\bigl(\mathsf x_j(\omega)+o(1)\bigr),
+\]
+where $\mathsf x_j$ is the integral over $\sigma$ of the coefficient of $s^j$ in the exponential of $\sum_{i<j}s^i\mathsf d_i$. Hence $\mathcal L\psi_j=\rho\,|c|^{2j+1}(\mathsf x_j(\omega)+o(1))$, and by \cite[Lemma 6.3]{L} with $m=2j>2$ we have $|\psi_j|\le C\ang c^{2j}$. (The part of $\psi_j$ in the null space is at most $C\ang c^2$.) The operator
+\[
+g\mapsto\int_{\Sph}\bigl(u^jg(\omega')+(1-u)^jg(\omega'')\bigr)\dd\sigma
+\]
+has at most the norm $\frac2{j+1}<1$ on the continuous functions on $\Sph$. So there is exactly one continuous $g_j$ for which the integral of $\mathsf d_j$ over $\sigma$ is $-\mathsf x_j$, and this is the order $j$ of \eqref{eq:Hcascade}. We divide the equation for $\psi_j$ by $\nu\,|c|^{2j}$ and subtract the one for $g_j$. As above the upper limit of $\sup_\omega\bigl||c|^{-2j}\psi_j-g_j\bigr|$ for $|c|\to\infty$ is at most $\frac2{j+1}$ times itself, and so it is zero.
+\end{proof}
+\begin{lemma}\label{lem:Hnever}
+If the flow of Euler is not constant, then there are infinitely many $j$ for which $\mathcal L\psi_j$ does not vanish identically, for every choice of the data $U_1(0),U_2(0),\dots$
+\end{lemma}
+\begin{proof}
+Otherwise there is $J\ge1$ with $\mathcal L\psi_j=0$ for all $j>J$. Then these $\psi_j$ are combinations of $1$, $c$ and $|c|^2$, and so $g_j=0$ for $j>J$. Hence the sum in \eqref{eq:Hcascade} is a polynomial in $s$ with bounded coefficients. \emph{Then the left side is an entire function of $s$, and \eqref{eq:Hcascade} holds for all real numbers $s$ and not only for formal series.} But the left side is positive, and the right side is negative for $\omega=e_1$ and $s=-2/\lambda_0$. This is a contradiction.
+\end{proof}
+By \eqref{eq:Hcascade} the functions $g_j$ are determined one after the other by $\lambda_0$ alone, and if we replace $s$ by $s/\lambda_0$, we see that $g_j$ is $\lambda_0^j$ times a function on $\Sph$ that does not depend on the flow. By the proof this function is not zero for infinitely many $j$. \emph{So there is one infinite set of numbers $j$ that is right for every flow that is not constant and for every choice of the data $U_1(0),U_2(0),\dots$}
+
+\subsection{Proof of Theorem~\ref{thm:HNS}}
+Let $F^{\mathrm A}$ be the approximate solution of Lemma~\ref{lem:Hlayer}. At the time zero it is the local Maxwellian $M^{\mathrm{NS}}(0)$ of the data $U_0(0)$ up to a factor $e^{\psi}$ with $|\psi|\le C\varepsilon^2\ang c^q$. So $H(f_0|F^{\mathrm A}(0))\le C(H_0+\varepsilon^4)$, and by Proposition~\ref{prop:Hgeneral}
+\begin{equation}\label{eq:HNSA}
+H\bigl(f(t)\,|\,F^{\mathrm A}(t)\bigr)\le C\,(H_0+\varepsilon^4)\qquad(0\le t\le T).
+\end{equation}
+\emph{Navier--Stokes.} The equations \eqref{eq:Hcons} with the terms of the first order of $\sigma$ and $\mathsf q$ are the ones of Navier--Stokes. For, let $\mathsf A_1=c_1^2-\frac13|c|^2$ and $\mathsf A_2=c_1(\frac12|c|^2-\frac52\theta)$. By \eqref{eq:Hfirstorder}, since $\rho\,\partial_y=\partial_x$ and since $\psi_1$ is orthogonal to $c_1$ with the weight $M$,
+\begin{align*}
+\int\mathsf A_1M\psi_1\dd c&=-\tfrac43\,\mu\,\partial_xu,&\mu&=\frac3{4\theta}\int M\,\mathsf A_1\,\mathcal L^{-1}\mathsf A_1\dd c,\\
+\tfrac12\int c_1|c|^2M\psi_1\dd c&=-\kappa\,\partial_x\theta,&\kappa&=\frac1{\theta^2}\int M\,\mathsf A_2\,\mathcal L^{-1}\mathsf A_2\dd c .
+\end{align*}
+Both numbers are positive, and with $c=\theta^{1/2}\tilde c$ we see that they are constants times $\theta^{1/2}$. \emph{These are the viscosity and the heat conductivity that belong to hard spheres.} So the prescribed fields $(\rho^{\mathrm A},u^{\mathrm A},\theta^{\mathrm A})$ of $F^{\mathrm A}$, as functions of $(t,x)$, satisfy the equations of Navier--Stokes up to $\varepsilon^2$, they have the data of $\mathsf N$, and they are the ones of Euler for large $|x|$. Hence their terms of the order $\varepsilon$ are the function $N_1$ of Lemma~\ref{lem:NSfluid}(i) with $n_1=0$, since this function is unique. By part (ii) of this lemma with $k=1$ they differ from $\mathsf N$ at most by $C\varepsilon^2e^{-|x|}$, and the first derivatives too. The same is true for the mass coordinates. For, both flows satisfy the equation of the mass exactly and have the same data, so at each $x$ the difference of the mass coordinates is the integral of the difference of $\rho u$ over the time. The functions $\psi$ of $F^{\mathrm{NS}}$ and of $F^{\mathrm A}$ differ at most by $C(\varepsilon^2+\varepsilon e^{-ct/\varepsilon})\,e^{-|x|}\ang v^q$, if the cut-offs are the same. If they are not, the difference at large velocities costs less than every power of $\varepsilon$, as above. As in \eqref{eq:Hchange} this gives the first part of \eqref{eq:HNS}.
+
+\emph{Data near $F^{\mathrm{NS}}(0)$.} Let $F^{\mathrm B}$ be the approximate solution of Lemma~\ref{lem:Hexp} with $n=2$ and $U_1(0)=U_2(0)=0$. It has the same fields as $F^{\mathrm A}$, and no layer. So the functions $\psi$ of $F^{\mathrm{NS}}$ and of $F^{\mathrm B}$ differ at most by $C\varepsilon^2e^{-|x|}\ang v^q$, and as in \eqref{eq:Hchange} each of the entropies relative to $F^{\mathrm{NS}}$ and to $F^{\mathrm B}$ is at most $C$ times the other one plus $C\varepsilon^4$. With Proposition~\ref{prop:Hgeneral} this gives \eqref{eq:HNSk}.
+
+\emph{The lower bound.} We calculate the error of $F^{\mathrm{NS}}$ in the equation, in the original units and on bounded sets of velocities. Here $\psi_1=\psi_1[\mathsf N]$ is formed with the fields $\mathsf N$, that is, $-\mathcal L_{M^{\mathrm{NS}}}\psi_1$ is the right side of \eqref{eq:Hfirstorder} for the fields $\mathsf N$. The stress and the heat flux in the equations of Navier--Stokes change only $\partial_tu$ and $\partial_t\theta$, by $\varepsilon$ times a function of $(t,x)$. So $(\partial_t+v_1\partial_x)\log M^{\mathrm{NS}}=-\mathcal L_{M^{\mathrm{NS}}}\psi_1+\varepsilon\,\mathsf P_2$, where $\mathsf P_2$ is a polynomial in $c$ of the degree two. On the other side
+\[
+\frac{Q(F^{\mathrm{NS}},F^{\mathrm{NS}})}{F^{\mathrm{NS}}}=-\varepsilon\,\mathcal L_{M^{\mathrm{NS}}}\psi_1+\varepsilon^2\int|v-w|\,M^{\mathrm{NS}}_*\,\bigl(\tfrac12(\Delta\psi_1)^2+\psi_{1*}\,\Delta\psi_1\bigr)\dd\sigma\dd w+O(\varepsilon^3).
+\]
+The terms of the first order cancel, and hence
+\[
+\varepsilon\,(\partial_t+v_1\partial_x)F^{\mathrm{NS}}-Q(F^{\mathrm{NS}},F^{\mathrm{NS}})=\varepsilon^2F_0\,\mathsf m+O(\varepsilon^3)
+\]
+with the function $\mathsf m$ in \eqref{eq:Hm} for $\mathsf P_3=\mathsf P_2$ and $g=\psi_1$. Here we form $\mathsf m$ with the flow of Euler, because $\mathsf N$ and the derivatives that occur, up to $\partial_t\partial_x$, differ from it at most by $C\varepsilon$ by Lemma~\ref{lem:NSfluid} with $m=4$. By Lemma~\ref{lem:Hsharp} $\mathsf m$ does not vanish identically. So the proof of the lower bound in Theorem~\ref{thm:Horder} for $k=1$ holds for $F^{\mathrm{NS}}$, with $\mathsf m$ in place of $-\mathcal L\psi_2$ and with the approximate solution $F^{\mathrm B}$ in place of $F^{\mathrm A}$. (The function $\mathsf m$ is not $-\mathcal L\psi_2$, because $\psi_1$ is formed with $\mathsf N$ and not with $U_0$. This changes $\varepsilon\psi_1$ at the order $\varepsilon^2$.)
+
+\emph{The densities of mass, momentum and energy.} By (A3) the density and the mean velocity of $F^{\mathrm A}$ are exactly its fields, and its temperature is $\theta^{\mathrm A}$ up to $C\varepsilon^2e^{-|x|}$, because the integrals of $\varepsilon\psi_1$ and of $\varepsilon\zeta$ against $1$, $c$ and $|c|^2$ with the weight $M$ are at most $C\varepsilon^2$: with the weights $M[U_0(t,y)]$ and $M[U_0(0,y)]$ they are zero, and we argue as at the end of the proof of Lemma~\ref{lem:Hlayer}. So with $\mathsf e=\int\mathsf h[f|F^{\mathrm A}]\dd v$ and \eqref{eq:Hmom} $|\mathsf U_f-\mathsf U_{\mathrm{NS}}|\le C\,(\mathsf e+\mathsf e^{1/2}+\varepsilon^2e^{-|x|})$. Since $\lfloor X+X'\rfloor\le4\lfloor X\rfloor+4\lfloor X'\rfloor$ and $\lfloor\mathsf e+\mathsf e^{1/2}\rfloor\le4\,\mathsf e$, the second part of \eqref{eq:HNS} follows from \eqref{eq:HNSA}. Moreover $|X|\le\lfloor X\rfloor+\lfloor X\rfloor^{1/2}$. So by the Cauchy--Schwarz inequality the integral of $|\mathsf U_f-\mathsf U_{\mathrm{NS}}|$ over an interval of the length $l$ is at most $C\,(H_0+\varepsilon^4)+C\,l^{1/2}\,(H_0+\varepsilon^4)^{1/2}$. \emph{The layer does not occur here, because at the order $\varepsilon$ it does not change the densities of mass, momentum and energy.}
+
+\emph{Euler.} If the flow of Euler is not constant, then the function $N_1$ of Lemma~\ref{lem:NSfluid} with $n_1=0$ does not vanish identically, by part (iv). The densities of mass, momentum and energy are a smooth function of the fields with a smooth inverse. So there are a time $t_1$ and an interval on which $|\mathsf U_{\mathrm{NS}}-\mathsf U_{\mathrm E}|\ge c_3\,\varepsilon$ for small $\varepsilon$. Hence $c_4\varepsilon^2\le\int\lfloor\mathsf U_{\mathrm{NS}}-\mathsf U_{\mathrm E}\rfloor\dd x\le4\int\lfloor\mathsf U_f-\mathsf U_{\mathrm{NS}}\rfloor\dd x+4\int\lfloor\mathsf U_f-\mathsf U_{\mathrm E}\rfloor\dd x$ at the time $t_1$. By \eqref{eq:HNS} the first integral on the right side is at most $C(H_0+\varepsilon^4)$, and this is less than $\frac18c_4\varepsilon^2$ if $H_0\le c\,\varepsilon^2$ with a small $c$. In the same way the integral of $|\mathsf U_f-\mathsf U_{\mathrm E}|$ over the interval is at least $c\,\varepsilon$ at the time $t_1$, if $H_0\le c\,\varepsilon^2$.\hfill\qed
+
+\section{Smooth flows of Navier and Stokes}\label{sec:Hfluid}
+\subsection{The flow of Navier and Stokes}\label{sec:NSfluid}
+In this subsection we use the original units, so the flow is a function of $(t,x)\in[0,T]\times\R$ and the mean free path is $\varepsilon$. Let $\mu(\theta)$ and $\kappa(\theta)$ be positive smooth functions of $\theta>0$, and let $N=(\rho,u,\theta)$. The equations of Navier and Stokes are
+\begin{equation}\label{eq:NS}
+\begin{gathered}
+\partial_t\rho+\partial_x(\rho u)=0,\qquad\rho\,(\partial_tu+u\,\partial_xu)+\partial_x(\rho\theta)=\varepsilon\,\partial_x\bigl(\tfrac43\mu(\theta)\,\partial_xu\bigr),\\
+\tfrac32\,\rho\,(\partial_t\theta+u\,\partial_x\theta)+\rho\theta\,\partial_xu=\varepsilon\,\Bigl(\partial_x\bigl(\kappa(\theta)\,\partial_x\theta\bigr)+\tfrac43\mu(\theta)\,(\partial_xu)^2\Bigr).
+\end{gathered}
+\end{equation}
+Let $N_0=(\rho^{\mathrm E},u^{\mathrm E},\theta^{\mathrm E})$ be a flow of Euler as in Section~\ref{sec:Iflows}, now with bounded derivatives of every order. It is constant for $x\ge C_0$ and for $x\le-C_0$. For an integer $m\ge0$ let
+\[
+\norm g_{(m)}=\Bigl(\sum_{j=0}^m\int(\cosh x)^2\,|\partial_x^jg|^2\dd x\Bigr)^{1/2}.
+\]
+\begin{lemma}\label{lem:NSfluid}
+Let $k\ge0$, $m\ge3$ and $K\ge1$, and let $n_1,\dots,n_k:\R\to\R^3$ be smooth functions with compact support.
+\begin{itemize}
+\item[(i)] There are unique smooth functions $N_1,\dots,N_k$ on $[0,T]\times\R$ with $N_j(0)=n_j$ which are zero outside of a bounded interval of $x$ and for which $A=N_0+\varepsilon N_1+\dots+\varepsilon^kN_k$ solves \eqref{eq:NS} up to $\varepsilon^{k+1}$ times a function that has bounded derivatives of every order, uniformly in $\varepsilon$, and is zero outside of this interval.
+\item[(ii)] There are $\varepsilon_0>0$ and $C$ such that for $0<\varepsilon\le\varepsilon_0$ and all data $N^\varepsilon(0)$ with $\norm{N^\varepsilon(0)-A(0)}_{(m)}\le K\varepsilon^{k+1}$ there is exactly one solution $N^\varepsilon$ of \eqref{eq:NS} on $[0,T]$ for which $N^\varepsilon-N_0$ is continuous in $t$ with values in the Sobolev space $H^m(\R)$, and
+\begin{equation}\label{eq:NSerr}
+\sup_{0\le t\le T}\norm{N^\varepsilon(t)-A(t)}_{(m)}\le C\,\varepsilon^{k+1}.
+\end{equation}
+The derivatives $\partial_t^i\partial_x^j(N^\varepsilon-A)$ with $2i+j\le m-1$ are at most $C\varepsilon^{k+1}e^{-|x|}$.
+\item[(iii)] For functions $\rho$ and $u$ of $(t,x)$ let
+\[
+y(t,x)=-\int_0^t(\rho u)(s,0)\dd s+\int_0^x\rho(t,z)\dd z .
+\]
+Let $y^N$ and $y^A$ be the functions that belong to $N^\varepsilon$ and to $A$. Then $y^N$ is the mass coordinate of $N^\varepsilon$, that is, $\partial_xy^N=\rho^N$ and $\partial_ty^N=-\rho^Nu^N$. For $y^A$ the first equation holds, and the second one up to $C\varepsilon^{k+1}$. Moreover $|y^N-y^A|\le C\varepsilon^{k+1}$ on $[0,T]\times\R$.
+\item[(iv)] Let $k=1$ and $n_1=0$. If the flow $N_0$ is not constant, then $N_1$ is not identically zero on $[0,t_1]\times\R$ for any $t_1\in(0,T]$. So $N^\varepsilon$ with the initial value $N_0(0)$ differs from $N_0$ in $L^2(\R)$ at some time in $[0,t_1]$ by at least $c(t_1)\,\varepsilon$ and at all times by at most $C\varepsilon$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+\emph{The system.} We divide the three equations by $1$, $\rho$ and $\frac32\rho$ and write \eqref{eq:NS} as
+\begin{equation}\label{eq:NSq}
+\partial_tN+\mathsf A(N)\,\partial_xN=\varepsilon\,\bigl(\mathsf B(N)\,\partial_x^2N+\mathsf G(N,\partial_xN)\bigr),\qquad\mathsf B=\operatorname{diag}\Bigl(0,\frac{4\mu}{3\rho},\frac{2\kappa}{3\rho}\Bigr),
+\end{equation}
+where the first component of $\mathsf G$ is zero, and the other two are quadratic in $(\partial_xu,\partial_x\theta)$ with coefficients that are smooth functions of $N$. \emph{Derivatives of $\rho$ do not occur on the right side.} With
+\[
+\mathsf S(N)=\operatorname{diag}\Bigl(\frac\theta\rho,\rho,\frac{3\rho}{2\theta}\Bigr),\qquad
+\mathsf S\mathsf A=\begin{pmatrix}\frac\theta\rho\,u&\theta&0\\ \theta&\rho u&\rho\\0&\rho&\frac{3\rho}{2\theta}\,u\end{pmatrix},\qquad
+\mathsf S\mathsf B=\operatorname{diag}\Bigl(0,\frac43\mu,\frac\kappa\theta\Bigr)
+\]
+all three matrices are symmetric, $\mathsf S$ is positive and $\mathsf S\mathsf B\ge0$.
+
+\emph{(i)} We insert $A$ into \eqref{eq:NSq} and compare the coefficients of $\varepsilon^j$ for $1\le j\le k$. This gives
+\begin{equation}\label{eq:NSj}
+\partial_tN_j+\mathsf A(N_0)\,\partial_xN_j+\bigl(\mathsf A'(N_0)N_j\bigr)\,\partial_xN_0=\mathsf s_j ,
+\end{equation}
+where $\mathsf s_j$ is a sum of products of a smooth function of $N_0$ and of components and derivatives of $N_0,\dots,N_{j-1}$, and each product contains a derivative of some $N_i$ or a component of some $N_i$ with $i\ge1$. This is a linear symmetric hyperbolic system with smooth coefficients. It has exactly one smooth solution with the initial value $n_j$. By induction $\mathsf s_j$ is zero for large $|x|$, and since the speed of propagation is bounded, $N_j$ is zero there too. The terms that remain have at least the factor $\varepsilon^{k+1}$. By Taylor's formula they are $\varepsilon^{k+1}\mathsf r$, where the derivatives of $\mathsf r$ are bounded uniformly in $\varepsilon\in(0,\varepsilon_0]$, if $\varepsilon_0$ is so small that the values of $A$ stay in a compact set of positive densities and temperatures.
+
+\emph{(ii)} For fixed $\varepsilon>0$ the system \eqref{eq:NSq} has a unique local solution with $N^\varepsilon-N_0\in C([0,t_1);H^m)$, and it can be continued as long as this norm is bounded and the density and the temperature stay between positive constants. This is the theorem of Volpert and Hudjaev \cite{VH} on systems that consist of a symmetric hyperbolic part, here the equation for $\rho$, and a parabolic part, here the ones for $u$ and $\theta$. We use it for the function $\tilde N=N^\varepsilon-N_0$, which tends to zero at both ends also if the two constant states of $N_0$ are different. In its equation the coefficients are smooth functions of $\tilde N$, $N_0$ and the derivatives of $N_0$, and the terms without $\tilde N$ are $\varepsilon(\mathsf B(N_0)\partial_x^2N_0+\mathsf G(N_0,\partial_xN_0))$, which is zero for large $|x|$. (One can also add $\eta\,\partial_x^2$ of the density to the first equation, $0<\eta\le1$. Then the system is parabolic, the energy estimate below holds uniformly in $\eta$, and for $\eta\to0$ one gets the solution. Since this estimate is linear in the derivatives of the highest order, smooth data give a solution that stays smooth as long as its norm in $H^3$ is bounded.) Let $W=N^\varepsilon-A$, and let $W^\sharp$ be the vector of its second and third component. We write $N$ for $N^\varepsilon$. Then
+\begin{equation}\label{eq:NSW}
+\begin{aligned}
+\partial_tW+\mathsf A(N)\,\partial_xW={}&\varepsilon\,\mathsf B(N)\,\partial_x^2W+\mathsf R,\\
+\mathsf R={}&-\bigl(\mathsf A(N)-\mathsf A(A)\bigr)\,\partial_xA+\varepsilon\,\bigl(\mathsf B(N)-\mathsf B(A)\bigr)\,\partial_x^2A\\
+&+\varepsilon\,\bigl(\mathsf G(N,\partial_xN)-\mathsf G(A,\partial_xA)\bigr)-\varepsilon^{k+1}\,\mathsf r .
+\end{aligned}
+\end{equation}
+Let $\delta_0>0$ be a small constant, and consider times up to which $\norm W_{(m)}\le\delta_0$. Then $N$ stays in a compact set of positive densities and temperatures, and since $m\ge3$, the functions $W$, $\partial_xW$, $\partial_x^2W$ and, by \eqref{eq:NSq}, $\partial_tN$ are bounded. In the following $C$ does not depend on $\varepsilon$ and on these times. Let $w=\cosh x$, so that $|w'|\le w$, and let $|\cdot|_w$ be the norm of $L^2(w^2\dd x)$. (To be sure that all integrals converge we first replace $w$ by $w/(1+w/L)$ in the whole proof, also in the norm $\norm W_{(m)}$. This function is bounded, it has the same property $|w'|\le w$, and it is at least $\frac12$ for $L\ge1$, so that Sobolev's inequality holds with the same constant. The bounds do not depend on $L$, and at the end we let $L\to\infty$. We may also suppose that $W(0)$ is smooth with compact support, so that all derivatives below exist. In general we approximate $W(0)$ in the norm $\norm\cdot_{(m)}$, and the bounds pass to the limit.)
+
+For $j\le m$ let $W_j=\partial_x^jW$. It satisfies the first line of \eqref{eq:NSW} with
+\[
+\mathsf R_j=\partial_x^j\mathsf R-[\partial_x^j,\mathsf A(N)]\,\partial_xW+\varepsilon\,[\partial_x^j,\mathsf B(N)]\,\partial_x^2W
+\]
+in place of $\mathsf R$, and we claim that
+\begin{equation}\label{eq:NSR}
+|\mathsf R_j|_w\le C\,\bigl(\norm W_{(m)}+\varepsilon\,|\partial_x^{m+1}W^\sharp|_w+\varepsilon^{k+1}\bigr).
+\end{equation}
+In the first commutator we have terms $\partial_x^i\mathsf A(N)\,\partial_x^{j-i+1}W$ with $1\le i\le j$. Since $\partial_x^iN=\partial_x^iA+\partial_x^iW$ and the derivatives of $A$ are bounded, each term is a bounded function times a product of derivatives of $W$ of an order of at most $m$. In each product at most one factor has an order larger than $m-1$, or all but one have an order of at most $m-1$ and are bounded. So we take the norm $|\cdot|_w$ of one factor and the supremum of the others. In the second commutator we have terms $\partial_x^i\mathsf B(N)\,\partial_x^{j-i+2}W$ with $1\le i\le j$. Since the first column of $\mathsf B$ is zero, the last factor contains only derivatives of $W^\sharp$, and their order is at most $j+1$. Derivatives of the density occur only in $\partial_x^i\mathsf B(N)$, up to the order $m$. A factor with $m+1$ derivatives stands only beside $\partial_x\mathsf B(N)$, which is bounded. The first two terms of $\mathsf R$ are smooth functions of $W$ and $A$ that are zero for $W=0$. The third one is linear and quadratic in $\partial_xW^\sharp$, with coefficients that are smooth in $N$ and $\partial_xA$, plus a smooth function that is zero for $W=0$. After $j$ derivatives the factor with $m+1$ derivatives is $\partial_x^{m+1}W^\sharp$, and it stands beside bounded functions. This proves \eqref{eq:NSR}.
+
+We multiply the equation of $W_j$ by $w^2\,\mathsf S(N)\,W_j$, integrate and use that $\mathsf S\mathsf A$ is symmetric:
+\begin{align*}
+\frac12\,\frac{\mathrm d}{\mathrm dt}\int w^2\,\mathsf SW_j\cdot W_j\dd x={}&\frac12\int\bigl(w^2\,\partial_t\mathsf S(N)+\partial_x(w^2\,\mathsf S\mathsf A(N))\bigr)W_j\cdot W_j\dd x\\
+&-\varepsilon\int w^2\,\mathsf S\mathsf B\,\partial_xW_j\cdot\partial_xW_j\dd x-\varepsilon\int\partial_x(w^2\,\mathsf S\mathsf B)\,\partial_xW_j\cdot W_j\dd x\\
+&+\int w^2\,\mathsf S\mathsf R_j\cdot W_j\dd x .
+\end{align*}
+The first integral is at most $C|W_j|_w^2$. The second term is at most $-2c\,\varepsilon\,|\partial_xW_j^\sharp|_w^2$, and the third one at most $C\varepsilon\,|\partial_xW_j^\sharp|_w\,|W_j|_w$. We take the sum over $j\le m$. Let $\mathsf q(t)^2=\sum_j\int w^2\,\mathsf SW_j\cdot W_j\dd x$, which is equivalent to $\norm W_{(m)}^2$. By \eqref{eq:NSR} all terms with $\varepsilon\,|\partial_x^{m+1}W^\sharp|_w\,\norm W_{(m)}$ are at most $c\,\varepsilon\,|\partial_x^{m+1}W^\sharp|_w^2+C\varepsilon\,\mathsf q^2$, and so
+\[
+\frac{\mathrm d}{\mathrm dt}\,\mathsf q^2\le C\,\mathsf q^2+C\,\varepsilon^{k+1}\,\mathsf q ,\qquad\text{hence}\quad\mathsf q(t)\le e^{Ct}\bigl(\mathsf q(0)+Ct\,\varepsilon^{k+1}\bigr)\le C\,(K+1)\,\varepsilon^{k+1}.
+\]
+For small $\varepsilon_0$ this is smaller than what $\norm W_{(m)}\le\frac12\delta_0$ needs. So the bound $\delta_0$ is never reached, the solution exists on $[0,T]$, and \eqref{eq:NSerr} holds. Derivatives in $x$ of an order of at most $m-1$ are bounded by $C\varepsilon^{k+1}e^{-|x|}$, because $|wg|^2\le\int|\partial_x(w^2g^2)|\dd x\le C\norm g_{(1)}^2$. By \eqref{eq:NSW} each derivative in $t$ can be replaced by two derivatives in $x$.
+
+\emph{(iii)} The equations for $\partial_xy$ are clear. We have $\partial_ty=-\rho u+\int_0^x(\partial_t\rho+\partial_z(\rho u))\dd z$. For $N^\varepsilon$ the last integral is zero. For $A$ it is at most $C\varepsilon^{k+1}$ by (i), because the error there is zero outside of a bounded interval. At $x=0$ the difference $y^N-y^A$ is the integral over $[0,t]$ of the difference of the values of $-\rho u$, and $\partial_x(y^N-y^A)=\rho^N-\rho^A$. Both differences of the values are at most $C\varepsilon^{k+1}e^{-|x|}$ by (ii). \emph{This is the reason for the weight.}
+
+\emph{(iv)} Suppose that $N_1=0$ on $[0,t_1]\times\R$. By \eqref{eq:NSj} for $j=1$ the right sides of \eqref{eq:NS} are zero for $N_0$ at these times. So $\mu(\theta)\,\partial_xu$ does not depend on $x$, and it is zero for large $|x|$. Hence $\partial_xu=0$, and then in the same way $\partial_x\theta=0$. Since $u$ and $\theta$ do not depend on $t$ for large $|x|$, they are constant, and the second equation gives $\partial_x\rho=0$. So $N_0$ is constant on $[0,t_1]$, and since smooth solutions of the equations of Euler are unique, on $[0,T]$. This is the first claim. Therefore $\norm{N_1(t)}_{L^2}$ is positive at some $t\in[0,t_1]$, and the second claim follows from \eqref{eq:NSerr} with $k=1$ for small $\varepsilon$.
+\end{proof}
+\emph{Remark.} For the Boltzmann equation with hard spheres the functions $\mu$ and $\kappa$ are constants times $\theta^{1/2}$, and they are given by the functions $\chi_1$ and $\chi_4$ in \cite[(6.12)]{L}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Caf} R. E. Caflisch, \emph{The fluid dynamic limit of the nonlinear Boltzmann equation}, Comm. Pure Appl. Math. \textbf{33} (1980), 651--666.
+\bibitem{Caf87} R. E. Caflisch, \emph{Asymptotic expansions of solutions for the Boltzmann equation}, Transport Theory Statist. Phys. \textbf{16} (1987), 701--725.
+\bibitem{CWW} H.-T. Chang, H. Wang and K.-C. Wu, \emph{Time-asymptotic expansion and fluid approximation of the 1D Boltzmann equation with hard potentials}, arXiv:2610.34174, 2026.
+\bibitem{CJ} Y. Chen and N. Jiang, \emph{Relative entropy and slightly compressible Navier--Stokes dynamics of the Boltzmann equation}, arXiv:2602.07957, 2026.
+\bibitem{CK} H. Chen and C. Kim, \emph{Gas dynamics from the Boltzmann equation}, arXiv:2612.37304, 2026.
+\bibitem{DuL} R. Duan and S. Liu, \emph{Compressible Navier--Stokes approximation for the Boltzmann equation in bounded domains}, arXiv:1806.09796, 2018.
+\bibitem{Hil} D. Hilbert, \emph{Begr\"undung der kinetischen Gastheorie}, Math. Ann. \textbf{72} (1912), 562--577.
+\bibitem{JW} N. Jiang and Y. Wu, \emph{Compressible Navier--Stokes system with slip boundary from Boltzmann equations with reflection boundary: derivations and justifications}, arXiv:2501.08715, 2025.
+\bibitem{KMN} S. Kawashima, A. Matsumura and T. Nishida, \emph{On the fluid-dynamical approximation to the Boltzmann equation at the level of the Navier--Stokes equation}, Comm. Math. Phys. \textbf{70} (1979), 97--124.
+\bibitem{L} D. Goel, \emph{A Planar Hard-Sphere Boltzmann Gas Follows Euler's Equations Until the First Shock, However Far From Local Equilibrium It Starts}, Zenodo, version 2, 2026, \href{https://doi.org/10.5281/zenodo.25783826}{doi:10.5281/zenodo.25783826}
+\bibitem{Lac} M. Lachowicz, \emph{On the initial layer and the existence theorem for the nonlinear Boltzmann equation}, Math. Methods Appl. Sci. \textbf{9} (1987), 342--366.
+\bibitem{Lac92} M. Lachowicz, \emph{Solutions of nonlinear kinetic equations on the level of the Navier--Stokes dynamics}, J. Math. Kyoto Univ. \textbf{32} (1992), 31--43.
+\bibitem{LYZ} S.-Q. Liu, T. Yang and H.-J. Zhao, \emph{Compressible Navier--Stokes approximation to the Boltzmann equation}, J. Differential Equations \textbf{256} (2014), 3770--3816.
+\bibitem{SR} L. Saint-Raymond, \emph{Hydrodynamic limits: some improvements of the relative entropy method}, Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{26} (2009), 705--744.
+\bibitem{VH} A. I. Volpert and S. I. Hudjaev, \emph{On the Cauchy problem for composite systems of nonlinear differential equations}, Math. USSR Sb. \textbf{16} (1972), 517--544.
+\end{thebibliography}
+\end{document}
