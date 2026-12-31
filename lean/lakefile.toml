@@ -1,0 +1,28 @@
+# Copyright (C) Dave Goel 2026--now. See LICENSE.
+name = "hilbert_expansion"
+version = "0.1.0"
+defaultTargets = ["RegistrySolution"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "BoltzmannRelaxation"
+
+[[lean_lib]]
+name = "GasFollowsEuler"
+
+[[lean_lib]]
+name = "HilbertExpansion"
+
+[[lean_lib]]
+name = "RegistrySolution"
+
+[[lean_lib]]
+name = "RegistryChallenge"

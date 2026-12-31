@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "HilbertExpansion.Results.proposition_2_1",
+    "HilbertExpansion.Results.theorem_1_1_upper_zero",
+    "HilbertExpansion.Results.theorem_1_1_lower_zero",
+    "HilbertExpansion.Results.theorem_1_1_upper",
+    "HilbertExpansion.Results.expansion_zero"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

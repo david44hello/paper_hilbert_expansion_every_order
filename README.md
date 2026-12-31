@@ -14,18 +14,29 @@ In 1912 Hilbert solved the Boltzmann equation formally by a power series in the 
 
 - `paper/hilbert_expansion_every_order_v1.pdf`: the paper (v1, 23 pages).
 - `paper/hilbert_expansion_every_order_v1.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 Verification
+
+Lean 4 source: https://github.com/david44hello/paper_hilbert_expansion_every_order/tree/main/lean (checked with Lean 4, lake comparator, and nanoda). This is a partial formalization of version 1 (5 compared declarations in `RegistryChallenge.lean`, using only Lean's three standard axioms, with no external literature results assumed and no custom Lean axioms): 4 unconditional declarations (`proposition_2_1`, `theorem_1_1_upper_zero`, `theorem_1_1_lower_zero` for nonconstant smooth flows, and `expansion_zero` for the k = 0 step of Lemma 2.2) plus 1 conditional declaration (`theorem_1_1_upper`, proving the upper bound of Theorem 1.1 for every k given an expansion at a smooth flow; the existence of such expansions for k ≥ 1 is an unproved step of this paper's own proof, Lemma 2.2, and is proved in Lean only for k = 0). Not formalized in Lean: the lower bound of Theorem 1.1 for k ≥ 1 and the last sentence of Theorem 1.1 on ℒψ_(k+1) (also for k = 0), Theorem 1.2 (Navier–Stokes), the construction of the expansions for k ≥ 1 in Lemma 2.2 (beyond ψ₁), Lemma 2.3 (initial layer), and Section 7. See [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for the exact scope and verification instructions.
+
+Theorem numbers as in version 1 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hilbert_expansion_every_order/
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The Lean 4 formalization (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-30 15:30:08 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982328** (`2026-12-30 16:38:35 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_hilbert_expansion_every_order/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_hilbert_expansion_every_order/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-30 15:30:08 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982328** (`2026-12-30 16:38:35 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_hilbert_expansion_every_order/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_hilbert_expansion_every_order/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (323 files under `lean/`) | RFC 3161 (DigiCert): `2026-12-31 08:17:43 UTC` (verified) | Bitcoin (OpenTimestamps): Pending confirmation (submitted `2026-12-31 08:17 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
